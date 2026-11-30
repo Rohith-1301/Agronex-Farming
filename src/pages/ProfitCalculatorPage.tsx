@@ -170,27 +170,35 @@ export default function ProfitCalculatorPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* 1. Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-900/50 pb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-[#C6D6BE] text-[#397B50] text-xs font-bold tracking-wide uppercase mb-2">
-            <span className="w-4 h-4 rounded-full bg-emerald-500 text-black flex items-center justify-center font-mono text-[10px]">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+          <img
+            src="/paddy-golden-panicle.jpg"
+            alt="Golden paddy harvest"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
+        </div>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase mb-2">
+            <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
               6
             </span>
             <span>Module 6 • AI-Based Farm Profit & Loss Calculation</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             Farm Profit & Loss Economics
           </h1>
-          <p className="text-sm sm:text-base text-[#344A3D] mt-1 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#59665D] mt-1 max-w-2xl">
             Field-by-field cost of cultivation breakdown, market MSP revenues, disease risk adjustments, and profitability comparisons across all your plots.
           </p>
         </div>
 
         <button
           onClick={handleSaveCalculation}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-950/80 self-start md:self-auto"
+          className="relative z-10 px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm self-start md:self-auto cursor-pointer"
         >
-          <Coins className="w-4 h-4" />
+          <Coins className="w-4 h-4 text-[#D5A64A]" />
           <span>Save Field Financials</span>
         </button>
       </div>
@@ -212,18 +220,28 @@ export default function ProfitCalculatorPage() {
                 onClick={() => setSelectedFieldId(f.id)}
                 className={`p-4 rounded-2xl cursor-pointer border transition-all duration-200 text-left ${
                   isSelected
-                    ? 'bg-gradient-to-br from-[#0c2e1b] to-[#04140b] border-emerald-400 shadow-xl ring-2 ring-emerald-500/20'
+                    ? 'bg-[#244C38] text-white border-[#397B50] shadow-md'
                     : 'bg-white border-[#D4DFCD] hover:border-[#8EAD83] text-[#344A3D]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-mono text-[#397B50] font-bold">Field #{f.fieldNumber}</span>
-                  <span className="text-[10px] text-[#68766C]">{f.areaAcres} Acres</span>
+                  <span className={`font-mono font-bold ${isSelected ? 'text-[#D5A64A]' : 'text-[#397B50]'}`}>
+                    Field #{f.fieldNumber}
+                  </span>
+                  <span className={`text-[10px] ${isSelected ? 'text-[#E5EDE0]' : 'text-[#68766C]'}`}>
+                    {f.areaAcres} Acres
+                  </span>
                 </div>
-                <h4 className="text-sm font-bold text-[#244C38] line-clamp-1">{f.name}</h4>
-                <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#D4DFCD] text-[11px]">
-                  <span className="text-[#68766C]">{f.currentCrop}</span>
-                  <span className="font-bold text-[#397B50]">
+                <h4 className={`text-sm font-bold line-clamp-1 ${isSelected ? 'text-white' : 'text-[#244C38]'}`}>
+                  {f.name}
+                </h4>
+                <div
+                  className={`flex items-center justify-between mt-2 pt-2 border-t text-[11px] ${
+                    isSelected ? 'border-white/20' : 'border-[#D4DFCD]'
+                  }`}
+                >
+                  <span className={isSelected ? 'text-[#E5EDE0]' : 'text-[#68766C]'}>{f.currentCrop}</span>
+                  <span className={`font-bold ${isSelected ? 'text-[#D5A64A]' : 'text-[#397B50]'}`}>
                     +₹{(p ? p.estimatedNetProfit : 50000).toLocaleString()}
                   </span>
                 </div>
@@ -549,12 +567,12 @@ export default function ProfitCalculatorPage() {
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#8EAD83] font-bold text-white text-xs bg-emerald-950/20">
+              <tr className="border-t-2 border-[#8EAD83] font-bold text-[#244C38] text-xs bg-[#E5EDE0]">
                 <td className="py-3.5 px-3">Farm Total</td>
                 <td className="py-3.5 px-3">{profile.totalLandAreaAcres} Acres (4 Fields)</td>
-                <td className="py-3.5 px-3 font-mono text-amber-300">₹{farmTotalExpenses.toLocaleString()}</td>
+                <td className="py-3.5 px-3 font-mono text-[#8A6748]">₹{farmTotalExpenses.toLocaleString()}</td>
                 <td className="py-3.5 px-3">—</td>
-                <td className="py-3.5 px-3 font-mono text-cyan-300">₹{farmTotalRevenue.toLocaleString()}</td>
+                <td className="py-3.5 px-3 font-mono text-[#244C38]">₹{farmTotalRevenue.toLocaleString()}</td>
                 <td className="py-3.5 px-3 font-mono text-[#397B50] text-sm">
                   +₹{farmTotalProfit.toLocaleString()}
                 </td>

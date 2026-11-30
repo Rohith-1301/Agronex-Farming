@@ -194,7 +194,15 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. Welcome Header & Module Badge */}
         <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="space-y-1.5">
+          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+            <img
+              src="/dashboard-bg.jpg"
+              alt="Indian farmland overview"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/20" />
+          </div>
+          <div className="relative z-10 space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
               <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
                 1
@@ -204,12 +212,12 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
             <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Welcome back, {profile.name.split(' ')[0]}!
             </h1>
-            <p className="text-sm text-[#68766C] max-w-2xl">
+            <p className="text-sm text-[#59665D] max-w-2xl">
               Live telemetry, individual multi-field agronomic records, crop growth tracking, and smart reminders for your {profile.totalLandAreaAcres} acres in {profile.district}.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               onClick={() => onNavigate('spray-advisor')}
               className="px-4 py-2.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[#244C38] font-bold text-xs transition flex items-center gap-2 cursor-pointer"

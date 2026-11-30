@@ -313,25 +313,33 @@ export default function SprayDecisionPage() {
         )}
 
         {/* 1. HEADER */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-500/25 pb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Spray & Irrigation Timing Copilot</span>
+        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+            <img
+              src="/smart-sluice-iot.jpg"
+              alt="Smart irrigation and precision spraying"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
+          </div>
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
+              <span>Module 7 • AI Spray & Irrigation Timing Copilot</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Should I Spray or Irrigate Today?
             </h1>
-            <p className="text-sm text-emerald-100/80 mt-1 max-w-2xl">
+            <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
               Real-time AI decision engine analyzing wind drift, rain wash-off risk, temperature evaporation, and soil moisture—automatically syncing optimal spray windows to your Farm Reminders.
             </p>
           </div>
 
           <button
             onClick={handleScheduleSprayReminder}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/70 flex items-center gap-2 cursor-pointer transition self-start md:self-auto"
+            className="relative z-10 px-5 py-3 rounded-2xl bg-[#244C38] hover:bg-[#397B50] text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-2 cursor-pointer transition self-start md:self-auto shrink-0"
           >
-            <BellPlus className="w-4 h-4" />
+            <BellPlus className="w-4 h-4 text-[#D5A64A]" />
             <span>Add Window to Reminders</span>
           </button>
         </div>

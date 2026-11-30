@@ -522,30 +522,38 @@ export default function CropDoctorPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-[#C6D6BE] text-[#397B50] text-xs font-bold tracking-wide uppercase mb-2">
-            <span className="w-4 h-4 rounded-full bg-emerald-500 text-black flex items-center justify-center font-mono text-[10px]">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+          <img
+            src="/paddy-macro.jpg"
+            alt="Plant pathology close-up"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
+        </div>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase mb-2">
+            <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
               3
             </span>
             <span>Module 3 • AI Crop Doctor & Exact Medicine Recommendation</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             AI Crop Doctor & Clinical Medicine Advisor
           </h1>
-          <p className="text-sm text-[#397B50] mt-1 max-w-2xl">
+          <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
             Accurate computer-vision plant pathology, verified ICAR/TNAU certified chemical & organic medicines, precise dosages, and tailored field fertilizer schedules.
           </p>
         </div>
 
         {/* View Switcher: Crop Doctor vs Fertilizer Schedule */}
-        <div className="flex items-center gap-2 bg-[#05160c] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
+        <div className="relative z-10 flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
           <button
             onClick={() => setActiveTab('disease-doctor')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               activeTab === 'disease-doctor'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
             }`}
           >
             <Camera className="w-4 h-4" />
@@ -554,10 +562,10 @@ export default function CropDoctorPage() {
 
           <button
             onClick={() => setActiveTab('fertilizer-advisor')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               activeTab === 'fertilizer-advisor'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
             }`}
           >
             <Sprout className="w-4 h-4" />
@@ -567,13 +575,13 @@ export default function CropDoctorPage() {
       </div>
 
       {/* 2. FIELD CONTEXT BAR */}
-      <div className="bg-[#05170d] border border-[#C6D6BE]/80 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-md">
+      <div className="bg-white border border-[#D4DFCD] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-[#68766C] uppercase tracking-wider font-mono">Target Field:</span>
+          <span className="font-bold text-[#59665D] uppercase tracking-wider font-mono">Target Field:</span>
           <select
             value={selectedFieldId}
             onChange={(e) => setSelectedFieldId(e.target.value)}
-            className="bg-[#F3F1E7] border border-emerald-700 rounded-xl px-3 py-1.5 text-[#244C38] font-bold text-xs"
+            className="bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-bold text-xs focus:ring-2 focus:ring-[#397B50]"
           >
             {fields.map((f) => (
               <option key={f.id} value={f.id}>

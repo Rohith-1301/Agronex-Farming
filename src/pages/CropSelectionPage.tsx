@@ -172,57 +172,65 @@ export default function CropSelectionPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-[#C6D6BE] text-[#397B50] text-xs font-bold tracking-wide uppercase mb-2">
-            <span className="w-4 h-4 rounded-full bg-emerald-500 text-black flex items-center justify-center font-mono text-[10px]">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+          <img
+            src={activeCropDossier?.imageUrl || '/crops/paddy.jpg'}
+            alt="Crop selection field"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
+        </div>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase mb-2">
+            <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
               2
             </span>
             <span>Module 2 • AI Precision Crop Selection & Growth Timeline</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             Crop Selection & Phenological Timeline
           </h1>
-          <p className="text-sm text-[#397B50] mt-1 max-w-2xl">
+          <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
             Intelligent field-specific crop matching, rotation optimization, and authentic stage-by-stage growth telemetry tailored for Indian farmland.
           </p>
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center gap-2 bg-[#05160c] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
+        <div className="relative z-10 flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
           <button
             onClick={() => setActiveView('recommendations')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               activeView === 'recommendations'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-[#244C38]" />
+            <Sparkles className="w-4 h-4" />
             <span>AI Recommendations</span>
           </button>
 
           <button
             onClick={() => setActiveView('timeline')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               activeView === 'timeline'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
             }`}
           >
-            <Clock className="w-4 h-4 text-[#244C38]" />
+            <Clock className="w-4 h-4" />
             <span>Growth Timeline</span>
           </button>
 
           <button
             onClick={() => setActiveView('crop-dossier')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
               activeView === 'crop-dossier'
-                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
             }`}
           >
-            <FileText className="w-4 h-4 text-[#244C38]" />
+            <FileText className="w-4 h-4" />
             <span>Crop Dossier</span>
           </button>
         </div>
@@ -407,7 +415,7 @@ export default function CropSelectionPage() {
                             <Info className="w-3 h-3 text-[#397B50]" />
                             Why AI Recommends for {currentField.name}:
                           </span>
-                          <p className="text-xs text-[#344A3D] leading-relaxed bg-[#05160d] p-3 rounded-xl border border-emerald-950">
+                          <p className="text-xs text-[#344A3D] leading-relaxed bg-[#F3F1E7] p-3 rounded-xl border border-[#D4DFCD]">
                             {crop.suitabilityReason}
                           </p>
                         </div>

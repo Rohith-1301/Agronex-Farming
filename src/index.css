@@ -9,6 +9,40 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
   }
+
+  /* Global guaranteed legibility for all inputs, textareas, selects, and native dropdown options */
+  input,
+  textarea,
+  select {
+    color: #1A3325;
+    background-color: #FFFFFF;
+  }
+
+  select option {
+    background-color: #FFFFFF !important;
+    color: #1A3325 !important;
+    font-weight: 600;
+  }
+
+  select option:checked,
+  select option:hover {
+    background-color: #E5EDE0 !important;
+    color: #244C38 !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #59665D;
+    opacity: 0.85;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    background-color: #E5EDE0;
+    color: #59665D;
+    cursor: not-allowed;
+  }
 }
 
 @layer components {
@@ -25,7 +59,7 @@
     @apply bg-[#E5EDE0] hover:bg-[#d7e5cf] text-[#244C38] font-bold rounded-xl border border-[#C6D6BE] transition;
   }
   .agri-input {
-    @apply bg-white border border-[#C6D6BE] rounded-xl text-[#1A3325] placeholder-[#68766C] focus:outline-none focus:ring-2 focus:ring-[#397B50] focus:border-transparent;
+    @apply bg-white border border-[#C6D6BE] rounded-xl text-[#1A3325] placeholder-[#59665D] focus:outline-none focus:ring-2 focus:ring-[#397B50] focus:border-transparent;
   }
 }
 

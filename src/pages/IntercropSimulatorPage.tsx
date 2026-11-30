@@ -367,16 +367,24 @@ export default function IntercropSimulatorPage() {
     <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. HEADER */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-500/25 pb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Intercropping & What-If Risk Simulator</span>
+        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+            <img
+              src="/crops/sugarcane.jpg"
+              alt="Long-duration sugarcane intercropping field"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
+          </div>
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
+              <span>Module 8 • AI Intercropping & What-If Risk Simulator</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Long-Duration Intercropping & Risk Lab
             </h1>
-            <p className="text-sm text-emerald-100/80 mt-1 max-w-2xl">
+            <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
               Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios.
             </p>
           </div>
@@ -588,16 +596,16 @@ export default function IntercropSimulatorPage() {
           {/* RIGHT: Simulation Results & Monocrop vs Intercrop Financial Comparison */}
           <div className="lg:col-span-7 space-y-6">
             {/* Hero Outcome Banner */}
-            <div className="bg-gradient-to-br from-[#072b17] via-[#051d0f] to-[#031109] border border-[#8EAD83] rounded-3xl p-6 sm:p-7 shadow-2xl space-y-6">
+            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 sm:p-7 shadow-card space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#244C38]">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#397B50] font-bold">
                     Simulation Result • {acres} Acres ({selectedCropKey} + {activeIntercrop.name})
                   </span>
-                  <h2 className="text-2xl font-black text-white mt-0.5">
+                  <h2 className="text-2xl font-black text-[#244C38] mt-0.5">
                     +₹{sim.extraProfitProtected.toLocaleString('en-IN')} Extra Profit Protected
                   </h2>
-                  <p className="text-xs text-[#344A3D] mt-1">{activeScenario.summary}</p>
+                  <p className="text-xs text-[#59665D] mt-1">{activeScenario.summary}</p>
                 </div>
 
                 <div className="bg-[#F3F1E7] border border-emerald-400/30 px-4 py-3 rounded-2xl text-center shrink-0">
@@ -722,7 +730,7 @@ export default function IntercropSimulatorPage() {
               </div>
 
               {/* AI Agronomic Survival & Spacing Protocol */}
-              <div className="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex items-start gap-3 text-xs text-emerald-100">
+              <div className="bg-[#E5EDE0] border border-[#C6D6BE] rounded-2xl p-4 flex items-start gap-3 text-xs text-[#1A3325]">
                 <ShieldCheck className="w-5 h-5 text-[#397B50] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#244C38] block mb-0.5">

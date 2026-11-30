@@ -9,9 +9,7 @@ import {
   CheckCircle2,
   Sparkles,
   ChevronDown,
-  ArrowRight,
-  FileSpreadsheet,
-  Download
+  ArrowRight
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -46,43 +44,19 @@ export default function Navbar({
     },
     {
       id: 'dashboard',
-      label: currentLang === 'ta' ? 'பண்ணை டாஷ்போர்டு' : currentLang === 'hi' ? 'फार्म डैशबोर्ड' : 'Dashboard',
-      moduleNum: '1'
-    },
-    {
-      id: 'crop-selection',
-      label: currentLang === 'ta' ? 'பயிர் தேர்வு' : currentLang === 'hi' ? 'फसल चयन' : 'Crop Selection',
-      moduleNum: '2'
+      label: currentLang === 'ta' ? 'பண்ணை டாஷ்போர்டு' : currentLang === 'hi' ? 'फार्म डैशबोर्ड' : 'Farm Dashboard'
     },
     {
       id: 'crop-doctor',
-      label: currentLang === 'ta' ? 'பயிர் மருத்துவர்' : currentLang === 'hi' ? 'फसल डॉक्टर' : 'Crop Doctor',
-      moduleNum: '3'
+      label: currentLang === 'ta' ? 'AI பயிர் மருத்துவர்' : currentLang === 'hi' ? 'AI फसल डॉक्टर' : 'AI Crop Doctor'
     },
     {
       id: 'agro-ai',
-      label: currentLang === 'ta' ? 'AGRI AI' : currentLang === 'hi' ? 'एग्री AI' : 'AGRI AI',
-      moduleNum: '4'
+      label: currentLang === 'ta' ? 'AGRI AI உதவியாளர்' : currentLang === 'hi' ? 'एग्री AI सहायक' : 'AGRI AI Assistant'
     },
     {
       id: 'schemes',
-      label: currentLang === 'ta' ? 'அரசு திட்டங்கள்' : currentLang === 'hi' ? 'योजनाएं' : 'Schemes',
-      moduleNum: '5'
-    },
-    {
-      id: 'profit-calc',
-      label: currentLang === 'ta' ? 'லாபக் கணக்கு' : currentLang === 'hi' ? 'लाभ-हानि' : 'Profit & Loss',
-      moduleNum: '6'
-    },
-    {
-      id: 'spray-advisor',
-      label: currentLang === 'ta' ? 'தெளிப்பு AI' : currentLang === 'hi' ? 'स्प्रे AI' : 'Spray AI',
-      moduleNum: '7'
-    },
-    {
-      id: 'intercrop-sim',
-      label: currentLang === 'ta' ? 'ஊடுபயிர் AI' : currentLang === 'hi' ? 'अंतरफसल' : 'Intercrop AI',
-      moduleNum: '8'
+      label: currentLang === 'ta' ? 'அரசு திட்டங்கள்' : currentLang === 'hi' ? 'सरकारी योजनाएं' : 'Government Schemes'
     }
   ];
 
@@ -130,49 +104,28 @@ export default function Navbar({
             </div>
           </div>
 
-          {/* 2. Unified Desktop Module Navigation */}
-          <div className="hidden xl:flex items-center gap-1 overflow-x-auto">
+          {/* 2. Clean Homepage Navigation */}
+          <div className="hidden lg:flex items-center gap-1.5">
             {navItems.map((item) => {
               const isActive = currentTab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => onSelectTab(item.id)}
-                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
                     isActive
                       ? 'bg-[#244C38] text-white shadow-sm'
                       : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]/70'
                   }`}
                 >
-                  {item.moduleNum && (
-                    <span
-                      className={`w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-mono ${
-                        isActive
-                          ? 'bg-[#D5A64A] text-[#1A3325] font-black'
-                          : 'bg-[#E5EDE0] text-[#244C38]'
-                      }`}
-                    >
-                      {item.moduleNum}
-                    </span>
-                  )}
-                  <span>{item.label}</span>
+                  {item.label}
                 </button>
               );
             })}
           </div>
 
-          {/* 3. Right Toolbar: Tracker, Language, Notifications, Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <a
-              href="/Rohith_AGRONEX_1M1B_Tracker.xlsx"
-              download="Rohith_AGRONEX_1M1B_Tracker.xlsx"
-              className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[11px] font-bold text-[#244C38] transition"
-              title="Download 1M1B Weekly Tracker (.xlsx)"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#397B50]" />
-              <span>Tracker</span>
-              <Download className="w-3 h-3" />
-            </a>
+          {/* 3. Right Toolbar: Language, Notifications, Profile */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
 
             {/* Language Selector */}
             <div className="relative">
@@ -316,7 +269,7 @@ export default function Navbar({
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-xl bg-[#F3F1E7] border border-[#D4DFCD] text-[#244C38] cursor-pointer"
+              className="lg:hidden p-2 rounded-xl bg-[#F3F1E7] border border-[#D4DFCD] text-[#244C38] cursor-pointer"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -327,7 +280,7 @@ export default function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-t border-[#D4DFCD] px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+        <div className="lg:hidden bg-white border-t border-[#D4DFCD] px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
           {navItems.map((item) => {
             const isActive = currentTab === item.id;
             return (
@@ -343,18 +296,7 @@ export default function Navbar({
                     : 'text-[#1A3325] hover:bg-[#E5EDE0]'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  {item.moduleNum && (
-                    <span
-                      className={`w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] ${
-                        isActive ? 'bg-[#D5A64A] text-[#1A3325]' : 'bg-[#E5EDE0] text-[#244C38]'
-                      }`}
-                    >
-                      {item.moduleNum}
-                    </span>
-                  )}
-                  <span>{item.label}</span>
-                </div>
+                <span>{item.label}</span>
                 <ArrowRight className="w-4 h-4 opacity-60" />
               </button>
             );

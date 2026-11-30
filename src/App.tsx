@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FarmerProvider } from './context/FarmerContext';
 import Navbar from './components/Navbar';
+import AppSidebarLayout from './components/AppSidebarLayout';
 import Footer from './components/Footer';
 import AuthModal from './components/AuthModal';
 
@@ -41,37 +42,54 @@ export default function App() {
     setIsLoggedIn(true);
   };
 
+  const pageContent = (
+    <>
+      {currentTab === 'home' && <HomePage onNavigate={setCurrentTab} />}
+      {currentTab === 'dashboard' && <DashboardPage onNavigate={setCurrentTab} />}
+      {currentTab === 'crop-selection' && <CropSelectionPage />}
+      {currentTab === 'crop-doctor' && <CropDoctorPage />}
+      {currentTab === 'agro-ai' && <AgroAIAssistantPage />}
+      {currentTab === 'schemes' && <GovernmentSchemesPage />}
+      {currentTab === 'profit-calc' && <ProfitCalculatorPage />}
+      {currentTab === 'spray-advisor' && <SprayDecisionPage />}
+      {currentTab === 'intercrop-sim' && <IntercropSimulatorPage />}
+
+      {/* Auxiliary fallbacks */}
+      {currentTab === 'weather' && <WeatherPage />}
+      {currentTab === 'marketplace' && <MarketplacePage />}
+      {currentTab === 'admin-datasets' && <AdminDatasetsPage />}
+    </>
+  );
+
   return (
     <FarmerProvider>
       <div className="min-h-screen flex flex-col justify-between bg-[#F3F1E7] text-[#1A3325] selection:bg-[#397B50] selection:text-white font-sans">
-        {/* Top Sticky Navigation Bar */}
-        <Navbar
-          currentTab={currentTab}
-          onSelectTab={setCurrentTab}
-          currentLang={currentLang}
-          onSelectLang={setCurrentLang}
-          onOpenLoginModal={() => setIsAuthOpen(true)}
-          isLoggedIn={isLoggedIn}
-          userName={userName}
-        />
-
-        {/* Main Content Router for the 6 Modules */}
-        <main className="flex-1">
-          {currentTab === 'home' && <HomePage onNavigate={setCurrentTab} />}
-          {currentTab === 'dashboard' && <DashboardPage onNavigate={setCurrentTab} />}
-          {currentTab === 'crop-selection' && <CropSelectionPage />}
-          {currentTab === 'crop-doctor' && <CropDoctorPage />}
-          {currentTab === 'agro-ai' && <AgroAIAssistantPage />}
-          {currentTab === 'schemes' && <GovernmentSchemesPage />}
-          {currentTab === 'profit-calc' && <ProfitCalculatorPage />}
-          {currentTab === 'spray-advisor' && <SprayDecisionPage />}
-          {currentTab === 'intercrop-sim' && <IntercropSimulatorPage />}
-
-          {/* Auxiliary fallbacks */}
-          {currentTab === 'weather' && <WeatherPage />}
-          {currentTab === 'marketplace' && <MarketplacePage />}
-          {currentTab === 'admin-datasets' && <AdminDatasetsPage />}
-        </main>
+        {currentTab === 'home' ? (
+          <>
+            <Navbar
+              currentTab={currentTab}
+              onSelectTab={setCurrentTab}
+              currentLang={currentLang}
+              onSelectLang={setCurrentLang}
+              onOpenLoginModal={() => setIsAuthOpen(true)}
+              isLoggedIn={isLoggedIn}
+              userName={userName}
+            />
+            <main className="flex-1">{pageContent}</main>
+          </>
+        ) : (
+          <AppSidebarLayout
+            currentTab={currentTab}
+            onSelectTab={setCurrentTab}
+            currentLang={currentLang}
+            onSelectLang={setCurrentLang}
+            onOpenLoginModal={() => setIsAuthOpen(true)}
+            isLoggedIn={isLoggedIn}
+          >
+            <div className="flex-1">{pageContent}</div>
+            <Footer onNavigate={setCurrentTab} />
+          </AppSidebarLayout>
+        )}
 
         {/* Auth Modal */}
         <AuthModal
@@ -79,9 +97,6 @@ export default function App() {
           onClose={() => setIsAuthOpen(false)}
           onLoginSuccess={handleLoginSuccess}
         />
-
-        {/* Footer (Rendered on internal operating modules) */}
-        {currentTab !== 'home' && <Footer onNavigate={setCurrentTab} />}
       </div>
     </FarmerProvider>
   );
