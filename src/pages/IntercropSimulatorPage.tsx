@@ -368,14 +368,14 @@ export default function IntercropSimulatorPage() {
 
   return (
     <div className="relative min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20 overflow-hidden">
-      {/* Subtle sunlit agricultural field backdrop at bottom/back matching reference */}
+      {/* Clear HD Realistic Sunlit Farm & Drone Background (User Provided) */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <img
-          src="/farmer-dashboard-bg.jpg"
-          alt="Sunlit green crop fields"
-          className="w-full h-full object-cover object-bottom opacity-45"
+          src="/intercrop-bg.jpg"
+          alt="Sunlit Indian agricultural fields with spraying drone"
+          className="w-full h-full object-cover object-center opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F5F4EC]/95 via-[#F3F1E7]/85 to-[#F3F1E7]/65" />
+        <div className="absolute inset-0 bg-[#F3F1E7]/30" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
@@ -400,7 +400,7 @@ export default function IntercropSimulatorPage() {
 
         {/* 2. YOUR FARM FIELDS FILTER (Shows Long-Duration Eligible vs Short-Duration Monocrop) */}
         <div id="intercrop-lab" className="space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs bg-white/85 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-[#D4DFCD]">
             <span className="font-black text-[#1A3325] uppercase tracking-wider flex items-center gap-2">
               <Leaf className="w-4 h-4 text-[#397B50]" />
               <span>Select From Your Farm Plots or Long-Duration Crops:</span>
