@@ -15,6 +15,8 @@ import {
   Bug,
   Coins,
   ArrowRight,
+  ChevronRight,
+  Leaf,
   Info,
   ShieldCheck
 } from 'lucide-react';
@@ -365,25 +367,44 @@ export default function IntercropSimulatorPage() {
   }, [mainProfile, activeIntercrop, activeScenario, scenario, acres, stressIntensity]);
 
   return (
-    <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="relative min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20 overflow-hidden">
+      {/* Subtle sunlit agricultural field backdrop at bottom/back matching reference */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <img
+          src="/farmer-dashboard-bg.jpg"
+          alt="Sunlit green crop fields"
+          className="w-full h-full object-cover object-bottom opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#F5F4EC]/95 via-[#F3F1E7]/85 to-[#F3F1E7]/65" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
         {/* 1. HEADER */}
         <ModuleHeroBanner
           moduleNumber={8}
           moduleLabel="Module 8 • AI Intercropping & What-If Risk Simulator"
           title="Long-Duration Intercropping & Risk Lab"
           description="Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios."
-          imageUrl="/crops/sugarcane.jpg"
-          imageAlt="Long-duration sugarcane intercropping field"
-        />
+          imageUrl="/agronex-hero-backdrop-2k.jpg"
+          imageAlt="Indian farmer and agricultural drone over sunlit green fields"
+        >
+          <a
+            href="#intercrop-lab"
+            className="px-5 py-2.5 rounded-full bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs inline-flex items-center gap-2 shadow-sm transition cursor-pointer"
+          >
+            <span>Explore Now</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </ModuleHeroBanner>
 
         {/* 2. YOUR FARM FIELDS FILTER (Shows Long-Duration Eligible vs Short-Duration Monocrop) */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-[#244C38] uppercase tracking-wider">
-              Select From Your Farm Plots or Long-Duration Crops:
+        <div id="intercrop-lab" className="space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <span className="font-black text-[#1A3325] uppercase tracking-wider flex items-center gap-2">
+              <Leaf className="w-4 h-4 text-[#397B50]" />
+              <span>Select From Your Farm Plots or Long-Duration Crops:</span>
             </span>
-            <span className="text-[#68766C]">
+            <span className="text-[#59665D] italic">
               Only wide-spaced long-duration crops qualify for intercropping
             </span>
           </div>
@@ -397,13 +418,13 @@ export default function IntercropSimulatorPage() {
                 <button
                   key={f.id}
                   onClick={() => handleFieldClick(f.currentCrop, f.name, f.areaAcres)}
-                  className={`p-3.5 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
+                  className={`p-2.5 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer bg-white/95 shadow-xs hover:shadow-md ${
                     isLongDuration
-                      ? 'bg-white border-[#8EAD83] hover:border-emerald-300'
-                      : 'bg-[#F3F1E7] border-[#D4DFCD] opacity-75 hover:opacity-100'
+                      ? 'border-[#8EAD83] hover:border-[#244C38]'
+                      : 'border-[#D4DFCD] hover:border-[#8EAD83]'
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#D4DFCD]">
+                  <div className="w-16 h-14 rounded-xl overflow-hidden shrink-0 border border-[#D4DFCD]">
                     <img
                       src={getFieldCropImage(f.currentCrop)}
                       alt={f.currentCrop}
@@ -412,34 +433,31 @@ export default function IntercropSimulatorPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-black text-[#244C38] truncate">{f.name}</span>
-                      <span
-                        className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${
-                          isLongDuration
-                            ? 'bg-emerald-500/20 text-[#244C38]'
-                            : 'bg-gray-700 text-[#344A3D]'
-                        }`}
-                      >
-                        {isLongDuration ? 'Eligible' : 'Sole Crop'}
-                      </span>
+                      <span className="text-xs font-black text-[#1A3325] truncate">{f.name}</span>
+                      {isLongDuration && (
+                        <span className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase bg-[#E5EDE0] text-[#244C38] border border-[#C6D6BE] shrink-0">
+                          Eligible
+                        </span>
+                      )}
                     </div>
-                    <div className="text-[11px] text-[#244C38] truncate">{f.currentCrop}</div>
-                    <div className="text-[10px] text-[#68766C]">{f.areaAcres} Acres</div>
+                    <div className="text-[11px] text-[#344A3D] font-medium truncate">{f.currentCrop}</div>
+                    <div className="text-[10px] text-[#59665D]">{f.areaAcres} Acres</div>
                   </div>
+                  <ChevronRight className="w-4 h-4 text-[#68766C] shrink-0" />
                 </button>
               );
             })}
           </div>
 
           {shortCropWarningField && (
-            <div className="p-4 rounded-2xl bg-amber-950/60 border border-amber-500/40 text-xs text-amber-200 flex items-center justify-between gap-4 animate-fadeIn">
+            <div className="p-4 rounded-2xl bg-[#FFF8E7] border border-[#D5A64A] text-xs text-[#5C4115] flex items-center justify-between gap-4 animate-fadeIn">
               <div className="flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-[#D5A64A] shrink-0 mt-0.5" />
                 <span>{shortCropWarningField}</span>
               </div>
               <button
                 onClick={() => handleSelectCropKey('Sugarcane')}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 text-black font-black text-[11px] shrink-0 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-[11px] shrink-0 cursor-pointer"
               >
                 Switch to Sugarcane ➔
               </button>
@@ -448,18 +466,18 @@ export default function IntercropSimulatorPage() {
         </div>
 
         {/* 3. LONG-DURATION BASE CROP TABS */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {(Object.keys(LONG_DURATION_CROPS) as LongDurationCropKey[]).map((key) => (
             <button
               key={key}
               onClick={() => handleSelectCropKey(key)}
-              className={`px-4 py-2.5 rounded-2xl text-xs font-black transition flex items-center gap-2 cursor-pointer border ${
+              className={`px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 cursor-pointer border shadow-xs ${
                 selectedCropKey === key
-                  ? 'bg-emerald-600 text-white border-emerald-400 shadow-lg'
-                  : 'bg-white text-[#344A3D] border-[#D4DFCD] hover:border-[#8EAD83]'
+                  ? 'bg-[#244C38] text-white border-[#244C38] shadow-sm'
+                  : 'bg-white/95 text-[#244C38] border-[#D4DFCD] hover:border-[#8EAD83]'
               }`}
             >
-              <Sprout className="w-4 h-4" />
+              <Sprout className={`w-3.5 h-3.5 ${selectedCropKey === key ? 'text-[#D5A64A]' : 'text-[#397B50]'}`} />
               <span>{LONG_DURATION_CROPS[key].title}</span>
               <span className="text-[10px] opacity-80 font-mono">
                 ({LONG_DURATION_CROPS[key].durationLabel})
@@ -473,12 +491,13 @@ export default function IntercropSimulatorPage() {
           {/* LEFT: Compatible Intercrops + Stress Scenario Controls */}
           <div className="lg:col-span-5 space-y-5">
             {/* Compatible Intercrops List */}
-            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div className="bg-white/95 border border-[#C6D6BE] rounded-3xl p-5 sm:p-6 space-y-4 shadow-card">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
-                  1. AI Compatible Intercrops for {selectedCropKey}
+                <h3 className="text-xs font-black text-[#1A3325] uppercase tracking-wider flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4 text-[#397B50]" />
+                  <span>AI Compatible Intercrops for {selectedCropKey}</span>
                 </h3>
-                <span className="text-[10px] text-[#68766C]">
+                <span className="text-[11px] text-[#59665D] font-semibold">
                   {mainProfile.intercrops.length} Verified Matches
                 </span>
               </div>
@@ -490,26 +509,35 @@ export default function IntercropSimulatorPage() {
                     <button
                       key={ic.id}
                       onClick={() => setSelectedIntercropId(ic.id)}
-                      className={`w-full p-4 rounded-2xl border text-left transition space-y-2 cursor-pointer ${
+                      className={`w-full p-3.5 rounded-2xl border text-left transition flex items-start gap-3.5 cursor-pointer ${
                         isActive
-                          ? 'bg-emerald-600/20 border-emerald-400 shadow-lg'
-                          : 'bg-[#F3F1E7] border-[#D4DFCD] hover:bg-[#F3F1E7]'
+                          ? 'bg-[#E5EDE0]/75 border-[#397B50] shadow-sm ring-1 ring-[#397B50]/20'
+                          : 'bg-[#F8FAF6] border-[#D4DFCD] hover:bg-[#E5EDE0]/40'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-black text-[#244C38]">{ic.name}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#244C38] text-[10px] font-bold">
-                          +{ic.durationDays} Days
-                        </span>
+                      <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#C6D6BE] shrink-0">
+                        <img
+                          src={mainProfile.imageUrl}
+                          alt={ic.name}
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                      <p className="text-[11px] text-[#59665D] leading-relaxed">
-                        {ic.synergyBenefit}
-                      </p>
-                      <div className="flex items-center justify-between text-[10px] text-[#68766C] pt-1 border-t border-[#D4DFCD]">
-                        <span>Spacing: {ic.spacingRule}</span>
-                        <strong className="text-[#397B50]">
-                          +₹{ic.bonusRevenuePerAcre.toLocaleString('en-IN')}/ac
-                        </strong>
+                      <div className="flex-1 min-w-0 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-black text-[#1A3325] truncate">{ic.name}</span>
+                          <span className="px-2 py-0.5 rounded-full bg-[#D9EAD3] text-[#244C38] text-[10px] font-bold shrink-0">
+                            +{ic.durationDays} Days
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#344A3D] leading-relaxed">
+                          {ic.synergyBenefit}
+                        </p>
+                        <div className="flex items-center justify-between text-[10px] text-[#59665D] pt-1 border-t border-[#D4DFCD]">
+                          <span className="truncate pr-2">Spacing: {ic.spacingRule}</span>
+                          <strong className="text-[#244C38] shrink-0">
+                            +₹{ic.bonusRevenuePerAcre.toLocaleString('en-IN')}/ac
+                          </strong>
+                        </div>
                       </div>
                     </button>
                   );
@@ -518,8 +546,8 @@ export default function IntercropSimulatorPage() {
             </div>
 
             {/* What-If Stress Scenario Selector */}
-            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 space-y-4 shadow-2xl">
-              <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
+            <div className="bg-white/95 border border-[#C6D6BE] rounded-3xl p-5 sm:p-6 space-y-4 shadow-card">
+              <h3 className="text-xs font-black text-[#1A3325] uppercase tracking-wider">
                 2. "What-If" Climate & Market Stress Scenario
               </h3>
 
@@ -533,11 +561,11 @@ export default function IntercropSimulatorPage() {
                       onClick={() => setScenario(sc.id)}
                       className={`p-3 rounded-2xl border text-left text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
                         active
-                          ? 'bg-amber-500/20 border-amber-400 text-[#244C38]'
-                          : 'bg-[#F3F1E7] border-[#D4DFCD] text-[#344A3D] hover:bg-[#F3F1E7]'
+                          ? 'bg-[#244C38] border-[#244C38] text-white shadow-sm'
+                          : 'bg-[#F8FAF6] border-[#D4DFCD] text-[#344A3D] hover:bg-[#E5EDE0]/50'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-amber-300' : 'text-[#68766C]'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D5A64A]' : 'text-[#397B50]'}`} />
                       <span>{sc.label}</span>
                     </button>
                   );
@@ -557,14 +585,14 @@ export default function IntercropSimulatorPage() {
                     step="0.5"
                     value={acres}
                     onChange={(e) => setAcres(Number(e.target.value))}
-                    className="w-full accent-emerald-400 cursor-pointer"
+                    className="w-full accent-[#244C38] cursor-pointer"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between mb-1">
                     <span className="text-[#344A3D] font-bold">Stress Severity</span>
-                    <span className="font-mono font-black text-amber-300">{stressIntensity}%</span>
+                    <span className="font-mono font-black text-[#8A6748]">{stressIntensity}%</span>
                   </div>
                   <input
                     type="range"
@@ -573,7 +601,7 @@ export default function IntercropSimulatorPage() {
                     step="10"
                     value={stressIntensity}
                     onChange={(e) => setStressIntensity(Number(e.target.value))}
-                    className="w-full accent-amber-400 cursor-pointer"
+                    className="w-full accent-[#D5A64A] cursor-pointer"
                   />
                 </div>
               </div>
@@ -583,36 +611,39 @@ export default function IntercropSimulatorPage() {
           {/* RIGHT: Simulation Results & Monocrop vs Intercrop Financial Comparison */}
           <div className="lg:col-span-7 space-y-6">
             {/* Hero Outcome Banner */}
-            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 sm:p-7 shadow-card space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-4">
+            <div className="bg-white/95 border border-[#C6D6BE] rounded-3xl p-6 sm:p-7 shadow-card space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-5">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#397B50] font-bold">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#397B50] font-bold">
                     Simulation Result • {acres} Acres ({selectedCropKey} + {activeIntercrop.name})
                   </span>
-                  <h2 className="text-2xl font-black text-[#244C38] mt-0.5">
-                    +₹{sim.extraProfitProtected.toLocaleString('en-IN')} Extra Profit Protected
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#1A3325] mt-1">
+                    + ₹{sim.extraProfitProtected.toLocaleString('en-IN')} Extra Profit Protected
                   </h2>
                   <p className="text-xs text-[#59665D] mt-1">{activeScenario.summary}</p>
                 </div>
 
-                <div className="bg-[#F3F1E7] border border-emerald-400/30 px-4 py-3 rounded-2xl text-center shrink-0">
-                  <span className="text-[10px] text-[#68766C] uppercase font-bold block">
+                <div className="bg-[#E5EDE0]/85 border border-[#C6D6BE] px-5 py-3 rounded-2xl text-center shrink-0">
+                  <span className="text-[10px] text-[#244C38] uppercase font-black tracking-wider block">
                     Resilience Score
                   </span>
-                  <span className="text-2xl font-black text-[#397B50]">{sim.resilienceScore}%</span>
+                  <div className="flex items-center justify-center gap-1.5 mt-0.5">
+                    <Leaf className="w-4 h-4 text-[#397B50]" />
+                    <span className="text-2xl font-black text-[#244C38]">{sim.resilienceScore}%</span>
+                  </div>
                 </div>
               </div>
 
               {/* Side-by-Side Comparison Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Monocrop Outcome */}
-                <div className="bg-[#F3F1E7] border border-rose-500/30 rounded-2xl p-5 space-y-3">
+                <div className="bg-[#F8FAF6] border border-rose-200 rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-rose-300 uppercase">
+                    <span className="text-xs font-black text-[#B42318] uppercase">
                       Sole {selectedCropKey} (Monocrop)
                     </span>
                     {sim.rawLossPct > 0 && (
-                      <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-rose-100 text-[#B42318] text-[10px] font-bold">
                         -{sim.rawLossPct}% Stress Loss
                       </span>
                     )}
