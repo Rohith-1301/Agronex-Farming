@@ -170,17 +170,9 @@ export default function ProfitCalculatorPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
-          <img
-            src="/paddy-golden-panicle.jpg"
-            alt="Golden paddy harvest"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
-        </div>
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase mb-2">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex-1 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
             <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
               6
             </span>
@@ -189,18 +181,27 @@ export default function ProfitCalculatorPage() {
           <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             Farm Profit & Loss Economics
           </h1>
-          <p className="text-sm sm:text-base text-[#59665D] mt-1 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#59665D] max-w-2xl">
             Field-by-field cost of cultivation breakdown, market MSP revenues, disease risk adjustments, and profitability comparisons across all your plots.
           </p>
+          <div className="pt-1">
+            <button
+              onClick={handleSaveCalculation}
+              className="px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition inline-flex items-center gap-2 shadow-sm cursor-pointer"
+            >
+              <Coins className="w-4 h-4 text-[#D5A64A]" />
+              <span>Save Field Financials</span>
+            </button>
+          </div>
         </div>
 
-        <button
-          onClick={handleSaveCalculation}
-          className="relative z-10 px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm self-start md:self-auto cursor-pointer"
-        >
-          <Coins className="w-4 h-4 text-[#D5A64A]" />
-          <span>Save Field Financials</span>
-        </button>
+        <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
+          <img
+            src="/paddy-golden-panicle.jpg"
+            alt="Golden paddy harvest"
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
       </div>
 
       {/* 2. FIELD SELECTOR CAROUSEL */}

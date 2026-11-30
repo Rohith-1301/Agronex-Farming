@@ -313,35 +313,36 @@ export default function SprayDecisionPage() {
         )}
 
         {/* 1. HEADER */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
-            <img
-              src="/smart-sluice-iot.jpg"
-              alt="Smart irrigation and precision spraying"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
-          </div>
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
+        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex-1 space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
               <span>Module 7 • AI Spray & Irrigation Timing Copilot</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Should I Spray or Irrigate Today?
             </h1>
-            <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
+            <p className="text-sm text-[#59665D] max-w-2xl">
               Real-time AI decision engine analyzing wind drift, rain wash-off risk, temperature evaporation, and soil moisture—automatically syncing optimal spray windows to your Farm Reminders.
             </p>
+            <div className="pt-1">
+              <button
+                onClick={handleScheduleSprayReminder}
+                className="px-5 py-3 rounded-2xl bg-[#244C38] hover:bg-[#397B50] text-white font-black text-xs uppercase tracking-wider shadow-sm inline-flex items-center gap-2 cursor-pointer transition"
+              >
+                <BellPlus className="w-4 h-4 text-[#D5A64A]" />
+                <span>Add Window to Reminders</span>
+              </button>
+            </div>
           </div>
 
-          <button
-            onClick={handleScheduleSprayReminder}
-            className="relative z-10 px-5 py-3 rounded-2xl bg-[#244C38] hover:bg-[#397B50] text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-2 cursor-pointer transition self-start md:self-auto shrink-0"
-          >
-            <BellPlus className="w-4 h-4 text-[#D5A64A]" />
-            <span>Add Window to Reminders</span>
-          </button>
+          <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
+            <img
+              src="/smart-sluice-iot.jpg"
+              alt="Smart irrigation and precision spraying"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
         </div>
 
         {/* 2. FIELD SELECTOR STRIP */}
@@ -354,7 +355,7 @@ export default function SprayDecisionPage() {
                 onClick={() => setSelectedFieldId(f.id)}
                 className={`p-3.5 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
                   isSelected
-                    ? 'bg-emerald-900/50 border-emerald-400 shadow-lg ring-1 ring-emerald-400/40'
+                    ? 'bg-[#E5EDE0] border-[#244C38] shadow-md ring-2 ring-[#397B50]/25'
                     : 'bg-white border-[#D4DFCD] hover:border-[#8EAD83]'
                 }`}
               >
@@ -367,9 +368,9 @@ export default function SprayDecisionPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-black text-[#244C38] truncate">{f.name}</div>
-                  <div className="text-[11px] text-[#244C38] font-semibold truncate">{f.currentCrop}</div>
-                  <div className="text-[10px] text-[#68766C] mt-0.5">
-                    Moisture: <strong className="text-sky-300">{f.soilMoisturePercent}%</strong> • {f.areaAcres} Ac
+                  <div className="text-[11px] text-[#397B50] font-semibold truncate">{f.currentCrop}</div>
+                  <div className="text-[10px] text-[#59665D] mt-0.5">
+                    Moisture: <strong className="text-[#244C38]">{f.soilMoisturePercent}%</strong> • {f.areaAcres} Ac
                   </div>
                 </div>
               </button>
@@ -529,7 +530,7 @@ export default function SprayDecisionPage() {
                   </div>
                 </div>
 
-                <div className="px-3.5 py-1.5 rounded-full bg-[#F3F1E7] border border-[#D4DFCD] text-xs font-mono font-bold text-white self-start sm:self-auto">
+                <div className="px-3.5 py-1.5 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-xs font-mono font-bold text-[#244C38] self-start sm:self-auto">
                   {decision.confidence}% Confidence
                 </div>
               </div>
@@ -540,7 +541,7 @@ export default function SprayDecisionPage() {
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#244C38] flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" /> Recommended Optimal Window
                   </span>
-                  <div className="text-lg font-black text-white">{decision.recommendedWindow}</div>
+                  <div className="text-lg font-black text-[#244C38]">{decision.recommendedWindow}</div>
                   <p className="text-xs text-[#344A3D]">{decision.benefitsText}</p>
                 </div>
 

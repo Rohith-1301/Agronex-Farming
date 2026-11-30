@@ -204,55 +204,57 @@ Thank you for your question. Based on your active farm profile in **${profile.di
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex-1 space-y-3">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#244C38] flex items-center justify-center text-white shadow-sm shrink-0">
+              <Bot className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-[10px] font-bold uppercase tracking-wider mb-1">
+                <span>Module 4 • Multilingual Farm Copilot</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-black text-[#244C38] tracking-tight">
+                AGRI AI Assistant
+              </h1>
+              <p className="text-xs text-[#59665D] font-medium">
+                Your Smart Farming Guide — Voice & Text Advisory
+              </p>
+            </div>
+          </div>
+
+          {/* Language Selection Bar */}
+          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] border border-[#D4DFCD] p-1.5 rounded-2xl">
+            {[
+              { code: 'en' as Language, label: 'English', flag: '🇬🇧' },
+              { code: 'ta' as Language, label: 'Tamil', flag: '🇮🇳' },
+              { code: 'hi' as Language, label: 'Hindi', flag: '🇮🇳' },
+              { code: 'te' as Language, label: 'Telugu', flag: '🇮🇳' },
+              { code: 'kn' as Language, label: 'Kannada', flag: '🇮🇳' },
+              { code: 'ml' as Language, label: 'Malayalam', flag: '🇮🇳' }
+            ].map((l) => (
+              <button
+                key={l.code}
+                onClick={() => setActiveLang(l.code)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  activeLang === l.code
+                    ? 'bg-[#244C38] text-white shadow-sm'
+                    : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+                }`}
+              >
+                <span>{l.flag}</span>
+                <span>{l.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="w-full lg:w-72 h-32 sm:h-36 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
           <img
             src="/tractor-field-real.jpg"
             alt="Agricultural tractor in green field"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
-        </div>
-        <div className="relative z-10 flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#244C38] flex items-center justify-center text-white shadow-sm shrink-0">
-            <Bot className="w-6 h-6" />
-          </div>
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-[10px] font-bold uppercase tracking-wider mb-1">
-              <span>Module 4 • Multilingual Farm Copilot</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#244C38] tracking-tight">
-              AGRI AI Assistant
-            </h1>
-            <p className="text-xs text-[#59665D] font-medium">
-              Your Smart Farming Guide — Voice & Text Advisory
-            </p>
-          </div>
-        </div>
-
-        {/* Language Selection Bar */}
-        <div className="relative z-10 flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] border border-[#D4DFCD] p-1.5 rounded-2xl self-start sm:self-auto">
-          {[
-            { code: 'en' as Language, label: 'English', flag: '🇬🇧' },
-            { code: 'ta' as Language, label: 'Tamil', flag: '🇮🇳' },
-            { code: 'hi' as Language, label: 'Hindi', flag: '🇮🇳' },
-            { code: 'te' as Language, label: 'Telugu', flag: '🇮🇳' },
-            { code: 'kn' as Language, label: 'Kannada', flag: '🇮🇳' },
-            { code: 'ml' as Language, label: 'Malayalam', flag: '🇮🇳' }
-          ].map((l) => (
-            <button
-              key={l.code}
-              onClick={() => setActiveLang(l.code)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                activeLang === l.code
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <span>{l.flag}</span>
-              <span>{l.label}</span>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -291,7 +293,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
       </div>
 
       {/* 2. Connected Data Context Pill Banner */}
-      <div className="bg-[#05170d] border border-[#C6D6BE]/80 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#344A3D]">
+      <div className="bg-white border border-[#D4DFCD] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#1A3325] shadow-sm">
         <div className="flex items-center gap-2 text-[#397B50] font-bold">
           <Sparkles className="w-4 h-4" />
           <span>Active RAG Context:</span>
@@ -324,18 +326,16 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               }`}
             >
               {msg.sender === 'assistant' && (
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 to-green-400 p-0.5 shadow-md shrink-0">
-                  <div className="w-full h-full bg-[#031107] rounded-[14px] flex items-center justify-center text-[#397B50]">
-                    <Bot className="w-5 h-5" />
-                  </div>
+                <div className="w-9 h-9 rounded-2xl bg-[#244C38] flex items-center justify-center text-white shadow-sm shrink-0">
+                  <Bot className="w-5 h-5" />
                 </div>
               )}
 
               <div
-                className={`max-w-2xl rounded-3xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed shadow-lg relative group ${
+                className={`max-w-2xl rounded-3xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed shadow-sm relative group ${
                   msg.sender === 'user'
-                    ? 'bg-emerald-600 text-white rounded-tr-none'
-                    : 'bg-[#041208] border border-[#C6D6BE]/80 text-[#1A3325] rounded-tl-none'
+                    ? 'bg-[#244C38] text-white rounded-tr-none'
+                    : 'bg-[#F3F1E7] border border-[#D4DFCD] text-[#1A3325] rounded-tl-none'
                 }`}
               >
                 <div className="whitespace-pre-line">{msg.text}</div>
@@ -375,7 +375,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               <div className="w-9 h-9 rounded-2xl bg-emerald-500/20 text-[#397B50] flex items-center justify-center">
                 <Bot className="w-5 h-5 animate-spin" />
               </div>
-              <div className="bg-[#041208] border border-[#C6D6BE]/80 rounded-2xl p-4 text-xs text-[#68766C] flex items-center gap-2">
+              <div className="bg-[#F3F1E7] border border-[#D4DFCD] rounded-2xl p-4 text-xs text-[#244C38] flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#397B50] animate-pulse" />
                 <span>AGRI AI is synthesizing farm records & agronomic knowledge...</span>
               </div>

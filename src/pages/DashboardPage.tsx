@@ -193,16 +193,8 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
     <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. Welcome Header & Module Badge */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
-            <img
-              src="/dashboard-bg.jpg"
-              alt="Indian farmland overview"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/20" />
-          </div>
-          <div className="relative z-10 space-y-1.5">
+        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 flex-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
               <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
                 1
@@ -215,23 +207,30 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
             <p className="text-sm text-[#59665D] max-w-2xl">
               Live telemetry, individual multi-field agronomic records, crop growth tracking, and smart reminders for your {profile.totalLandAreaAcres} acres in {profile.district}.
             </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                onClick={() => onNavigate('spray-advisor')}
+                className="px-4 py-2.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[#244C38] font-bold text-xs transition flex items-center gap-2 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-[#397B50]" />
+                <span>Spray & Irrigate AI</span>
+              </button>
+              <button
+                onClick={handleOpenAddField}
+                className="px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add New Field</span>
+              </button>
+            </div>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              onClick={() => onNavigate('spray-advisor')}
-              className="px-4 py-2.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[#244C38] font-bold text-xs transition flex items-center gap-2 cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-[#397B50]" />
-              <span>Spray & Irrigate AI</span>
-            </button>
-            <button
-              onClick={handleOpenAddField}
-              className="px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add New Field</span>
-            </button>
+          <div className="w-full lg:w-72 xl:w-80 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
+            <img
+              src="/dashboard-bg.jpg"
+              alt="Lush Indian agricultural fields"
+              className="w-full h-full object-cover object-center"
+            />
           </div>
         </div>
 
@@ -705,7 +704,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={fieldName}
                   onChange={(e) => setFieldName(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -716,7 +715,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   step="0.25"
                   value={fieldAreaAcres}
                   onChange={(e) => setFieldAreaAcres(parseFloat(e.target.value) || 1)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -725,7 +724,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 <select
                   value={fieldSoilType}
                   onChange={(e) => setFieldSoilType(e.target.value as SoilType)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 >
                   <option value="Clay Loam">Clay Loam (களிமண் கலவை)</option>
                   <option value="Alluvial">Alluvial Soil (வண்டல் மண்)</option>
@@ -742,7 +741,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   step="0.1"
                   value={fieldSoilPh}
                   onChange={(e) => setFieldSoilPh(parseFloat(e.target.value) || 7)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -751,7 +750,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 <select
                   value={fieldFertility}
                   onChange={(e) => setFieldFertility(e.target.value as 'High' | 'Medium' | 'Low')}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 >
                   <option value="High">High Fertility</option>
                   <option value="Medium">Medium Fertility</option>
@@ -764,7 +763,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 <select
                   value={fieldWaterCapacity}
                   onChange={(e) => setFieldWaterCapacity(e.target.value as 'High' | 'Moderate' | 'Low')}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 >
                   <option value="High">High Retention (Wetland)</option>
                   <option value="Moderate">Moderate Retention</option>
@@ -777,7 +776,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 <select
                   value={fieldIrrigation}
                   onChange={(e) => setFieldIrrigation(e.target.value as IrrigationType)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 >
                   <option value="Canal / Sluice">Canal / Sluice Gate</option>
                   <option value="Drip Irrigation">Drip Irrigation System</option>
@@ -792,7 +791,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 <select
                   value={fieldWaterAvail}
                   onChange={(e) => setFieldWaterAvail(e.target.value as WaterAvailability)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 >
                   <option value="Abundant (Year-round)">Abundant (Year-round)</option>
                   <option value="Adequate (Seasonal)">Adequate (Seasonal)</option>
@@ -806,7 +805,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={fieldCurrCrop}
                   onChange={(e) => setFieldCurrCrop(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -816,7 +815,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={fieldCropVariety}
                   onChange={(e) => setFieldCropVariety(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -826,7 +825,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={fieldPrevCrop}
                   onChange={(e) => setFieldPrevCrop(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -836,7 +835,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="date"
                   value={fieldSowingDate}
                   onChange={(e) => setFieldSowingDate(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
             </div>
@@ -1006,7 +1005,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={profName}
                   onChange={(e) => setProfName(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -1016,7 +1015,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="text"
                   value={profPhone}
                   onChange={(e) => setProfPhone(e.target.value)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
 
@@ -1027,7 +1026,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                     type="text"
                     value={profVillage}
                     onChange={(e) => setProfVillage(e.target.value)}
-                    className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                   />
                 </div>
                 <div>
@@ -1036,7 +1035,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                     type="text"
                     value={profDistrict}
                     onChange={(e) => setProfDistrict(e.target.value)}
-                    className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                   />
                 </div>
               </div>
@@ -1047,7 +1046,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                   type="number"
                   value={profExp}
                   onChange={(e) => setProfExp(parseInt(e.target.value) || 1)}
-                  className="w-full bg-[#F3F1E7] border border-[#C6D6BE] rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-[#C6D6BE] rounded-xl px-3 py-2 text-[#1A3325] font-medium focus:ring-2 focus:ring-[#397B50]"
                 />
               </div>
             </div>

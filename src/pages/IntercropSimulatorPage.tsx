@@ -367,26 +367,26 @@ export default function IntercropSimulatorPage() {
     <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. HEADER */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
-            <img
-              src="/crops/sugarcane.jpg"
-              alt="Long-duration sugarcane intercropping field"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
-          </div>
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
+        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex-1 space-y-2">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
               <span>Module 8 • AI Intercropping & What-If Risk Simulator</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Long-Duration Intercropping & Risk Lab
             </h1>
-            <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
+            <p className="text-sm text-[#59665D] max-w-2xl">
               Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios.
             </p>
+          </div>
+
+          <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
+            <img
+              src="/crops/sugarcane.jpg"
+              alt="Long-duration sugarcane intercropping field"
+              className="w-full h-full object-cover object-center"
+            />
           </div>
         </div>
 
@@ -515,12 +515,12 @@ export default function IntercropSimulatorPage() {
                           +{ic.durationDays} Days
                         </span>
                       </div>
-                      <p className="text-[11px] text-emerald-200/90 leading-relaxed">
+                      <p className="text-[11px] text-[#59665D] leading-relaxed">
                         {ic.synergyBenefit}
                       </p>
                       <div className="flex items-center justify-between text-[10px] text-[#68766C] pt-1 border-t border-[#D4DFCD]">
                         <span>Spacing: {ic.spacingRule}</span>
-                        <strong className="text-lime-400">
+                        <strong className="text-[#397B50]">
                           +₹{ic.bonusRevenuePerAcre.toLocaleString('en-IN')}/ac
                         </strong>
                       </div>
@@ -655,24 +655,24 @@ export default function IntercropSimulatorPage() {
                 </div>
 
                 {/* AI Intercrop Outcome */}
-                <div className="bg-emerald-950/60 border border-emerald-400/50 rounded-2xl p-5 space-y-3 shadow-lg">
+                <div className="bg-[#E5EDE0] border border-[#397B50]/40 rounded-2xl p-5 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-[#244C38] uppercase">
                       AI Intercropping Plan
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-[#244C38] text-white text-[10px] font-bold">
                       Dual Income
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-emerald-200/80 block">Combined Net Profit</span>
+                    <span className="text-[10px] text-[#59665D] font-bold block">Combined Net Profit</span>
                     <span className="text-2xl font-black text-[#244C38]">
                       ₹{sim.interNet.toLocaleString('en-IN')}
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-[#1A3325] space-y-1 pt-2 border-t border-emerald-400/20">
+                  <div className="text-[11px] text-[#1A3325] space-y-1 pt-2 border-t border-[#C6D6BE]">
                     <div className="flex justify-between">
                       <span>Buffered {selectedCropKey} Loss:</span>
                       <strong className="text-[#244C38]">

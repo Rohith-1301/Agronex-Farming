@@ -522,17 +522,9 @@ export default function CropDoctorPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-        <div className="absolute inset-y-0 right-0 w-full md:w-1/2 pointer-events-none opacity-25 md:opacity-45">
-          <img
-            src="/paddy-macro.jpg"
-            alt="Plant pathology close-up"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/25" />
-        </div>
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase mb-2">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex-1 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
             <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
               3
             </span>
@@ -541,36 +533,44 @@ export default function CropDoctorPage() {
           <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             AI Crop Doctor & Clinical Medicine Advisor
           </h1>
-          <p className="text-sm text-[#59665D] mt-1 max-w-2xl">
+          <p className="text-sm text-[#59665D] max-w-2xl">
             Accurate computer-vision plant pathology, verified ICAR/TNAU certified chemical & organic medicines, precise dosages, and tailored field fertilizer schedules.
           </p>
+
+          {/* View Switcher: Crop Doctor vs Fertilizer Schedule */}
+          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD]">
+            <button
+              onClick={() => setActiveTab('disease-doctor')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                activeTab === 'disease-doctor'
+                  ? 'bg-[#244C38] text-white shadow-sm'
+                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+              }`}
+            >
+              <Camera className="w-4 h-4" />
+              <span>Disease Doctor & Store</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('fertilizer-advisor')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                activeTab === 'fertilizer-advisor'
+                  ? 'bg-[#244C38] text-white shadow-sm'
+                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+              }`}
+            >
+              <Sprout className="w-4 h-4" />
+              <span>Field Fertilizer Schedule</span>
+            </button>
+          </div>
         </div>
 
-        {/* View Switcher: Crop Doctor vs Fertilizer Schedule */}
-        <div className="relative z-10 flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
-          <button
-            onClick={() => setActiveTab('disease-doctor')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              activeTab === 'disease-doctor'
-                ? 'bg-[#244C38] text-white shadow-sm'
-                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-            }`}
-          >
-            <Camera className="w-4 h-4" />
-            <span>Disease Doctor & Store</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('fertilizer-advisor')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              activeTab === 'fertilizer-advisor'
-                ? 'bg-[#244C38] text-white shadow-sm'
-                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-            }`}
-          >
-            <Sprout className="w-4 h-4" />
-            <span>Field Fertilizer Schedule</span>
-          </button>
+        <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
+          <img
+            src="/paddy-macro.jpg"
+            alt="Plant pathology close-up"
+            className="w-full h-full object-cover object-center"
+          />
         </div>
       </div>
 
@@ -775,7 +775,7 @@ export default function CropDoctorPage() {
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Chemical Treatment */}
-                      <div className="bg-[#081a0e] border border-[#C6D6BE] p-4 rounded-2xl space-y-2">
+                      <div className="bg-white border border-[#D4DFCD] p-4 rounded-2xl space-y-2">
                         <span className="text-xs font-bold text-[#244C38] flex items-center gap-1.5">
                           <Check className="w-4 h-4 text-[#397B50]" />
                           <span>Exact Chemical Fungicide / Insecticide:</span>
@@ -791,7 +791,7 @@ export default function CropDoctorPage() {
                       </div>
 
                       {/* Organic Bio-Control Treatment */}
-                      <div className="bg-[#081a0e] border border-[#C6D6BE] p-4 rounded-2xl space-y-2">
+                      <div className="bg-white border border-[#D4DFCD] p-4 rounded-2xl space-y-2">
                         <span className="text-xs font-bold text-[#244C38] flex items-center gap-1.5">
                           <Sprout className="w-4 h-4 text-[#397B50]" />
                           <span>Organic & Biological Control:</span>
@@ -864,7 +864,7 @@ export default function CropDoctorPage() {
 
                   {/* Expert Advice Note */}
                   {diagnosis.expertAdvice && (
-                    <div className="bg-[#041208] border border-emerald-900 p-3.5 rounded-2xl flex items-start gap-2.5 text-xs text-emerald-200">
+                    <div className="bg-[#E5EDE0] border border-[#C6D6BE] p-3.5 rounded-2xl flex items-start gap-2.5 text-xs text-[#244C38]">
                       <Info className="w-4 h-4 text-[#397B50] shrink-0 mt-0.5" />
                       <span>{diagnosis.expertAdvice}</span>
                     </div>
