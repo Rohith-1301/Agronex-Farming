@@ -20,16 +20,16 @@ export default function ModuleHeroBanner({
   children
 }: ModuleHeroBannerProps) {
   return (
-    <div className="relative rounded-3xl overflow-hidden border border-[#C6D6BE] shadow-card bg-white min-h-[210px] sm:min-h-[235px] flex items-center">
+    <div className="relative rounded-3xl overflow-hidden border border-[#C6D6BE] shadow-card bg-white min-h-[245px] sm:min-h-[275px] flex items-center">
       {/* Full-bleed Vivid Agricultural Scene */}
       <img
         src={imageUrl}
         alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover object-center"
+        className="absolute inset-0 w-full h-full object-cover object-[75%_18%]"
       />
 
-      {/* Smooth Left-to-Right Warm Ivory Readability Fade (keeps right half vivid & realistic) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF7] via-[#F3F1E7]/90 sm:via-[#F3F1E7]/78 to-transparent" />
+      {/* Smooth Left-to-Right Warm Ivory Readability Fade (keeps farmer, turban & drone vivid) */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF7] via-[#F3F1E7]/85 sm:via-[#F3F1E7]/55 to-transparent" />
 
       {/* Content Overlay */}
       <div className="relative z-10 w-full p-6 sm:p-8 lg:p-9 max-w-3xl space-y-3">

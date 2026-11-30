@@ -7,7 +7,7 @@ export function getFieldCropImage(cropName: string): string {
   const c = (cropName || '').toLowerCase().trim();
 
   // 1. Paddy / Rice / நெல் / धान
-  if (c.includes('paddy') || c.includes('rice') || c.includes('நெல்') || c.includes('धान') || c.includes('samba') || c.includes('kuruvai')) {
+  if (c.includes('paddy') || c.includes('rice') || c.includes('bhavani') || c.includes('நெல்') || c.includes('धान') || c.includes('samba') || c.includes('kuruvai')) {
     return '/crops/paddy.jpg';
   }
 
@@ -27,7 +27,7 @@ export function getFieldCropImage(cropName: string): string {
   }
 
   // 5. Turmeric / மஞ்சள் / हल्दी
-  if (c.includes('turmeric') || c.includes('bhavani') || c.includes('மஞ்சள்') || c.includes('हल्दी')) {
+  if (c.includes('turmeric') || c.includes('erode') || c.includes('மஞ்சள்') || c.includes('हल्दी')) {
     return '/crops/turmeric.jpg';
   }
 

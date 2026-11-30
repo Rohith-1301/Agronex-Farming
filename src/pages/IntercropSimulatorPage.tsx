@@ -479,7 +479,7 @@ export default function IntercropSimulatorPage() {
             >
               <Sprout className={`w-3.5 h-3.5 ${selectedCropKey === key ? 'text-[#D5A64A]' : 'text-[#397B50]'}`} />
               <span>{LONG_DURATION_CROPS[key].title}</span>
-              <span className="text-[10px] opacity-80 font-mono">
+              <span className="text-[10px] opacity-90 font-semibold">
                 ({LONG_DURATION_CROPS[key].durationLabel})
               </span>
             </button>
@@ -517,7 +517,18 @@ export default function IntercropSimulatorPage() {
                     >
                       <div className="w-20 h-20 rounded-xl overflow-hidden border border-[#C6D6BE] shrink-0">
                         <img
-                          src={mainProfile.imageUrl}
+                          src={
+                            ic.name.toLowerCase().includes('gram') ||
+                            ic.name.toLowerCase().includes('soy') ||
+                            ic.name.toLowerCase().includes('cowpea')
+                              ? '/crops/groundnut.jpg'
+                              : ic.name.toLowerCase().includes('onion') ||
+                                ic.name.toLowerCase().includes('marigold')
+                              ? '/crops/turmeric.jpg'
+                              : ic.name.toLowerCase().includes('maize')
+                              ? '/crops/maize.jpg'
+                              : mainProfile.imageUrl
+                          }
                           alt={ic.name}
                           className="w-full h-full object-cover"
                         />

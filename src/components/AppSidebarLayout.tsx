@@ -183,15 +183,15 @@ export default function AppSidebarLayout({
         </nav>
 
         {/* Bottom: Sunlit Tractor Scenery + Home Link + Farmer Profile */}
-        <div className="relative p-3 border-t border-[#E5EDE0] space-y-2 overflow-hidden">
+        <div className={`relative border-t border-[#E5EDE0] space-y-2 overflow-hidden ${collapsed ? 'p-3' : 'pt-14 pb-3 px-3'}`}>
           {!collapsed && (
             <>
               <img
                 src="/tractor-field-real.jpg"
                 alt="Sunlit farm tractor"
-                className="absolute inset-0 w-full h-full object-cover object-bottom opacity-85 pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-95 pointer-events-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-white via-white/75 to-white/35 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-b from-white via-white/35 to-transparent pointer-events-none" />
             </>
           )}
           <button
