@@ -2,6 +2,7 @@ import { getFieldCropImage } from '../utils/cropImages';
 import React, { useState } from 'react';
 import { useFarmer } from '../context/FarmerContext';
 import { FieldRecord, SoilType, IrrigationType, WaterAvailability, GrowthStageName } from '../types';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import {
   User,
   MapPin,
@@ -190,49 +191,42 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
   const activeReminders = notifications.filter((n) => n.status === 'active');
 
   return (
-    <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* 1. Welcome Header & Module Badge */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 flex-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
-              <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
-                1
-              </span>
-              <span>Module 1 • Farmer Profile & Smart Farm Dashboard</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
-              Welcome back, {profile.name.split(' ')[0]}!
-            </h1>
-            <p className="text-sm text-[#59665D] max-w-2xl">
-              Live telemetry, individual multi-field agronomic records, crop growth tracking, and smart reminders for your {profile.totalLandAreaAcres} acres in {profile.district}.
-            </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <button
-                onClick={() => onNavigate('spray-advisor')}
-                className="px-4 py-2.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[#244C38] font-bold text-xs transition flex items-center gap-2 cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4 text-[#397B50]" />
-                <span>Spray & Irrigate AI</span>
-              </button>
-              <button
-                onClick={handleOpenAddField}
-                className="px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add New Field</span>
-              </button>
-            </div>
-          </div>
+    <div className="relative min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-16 overflow-hidden">
+      {/* Realistic Sunlit Farm & Drone Background (User Provided) */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <img
+          src="/farmer-dashboard-bg.jpg"
+          alt="Sunlit Indian agricultural fields with drone"
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#F3F1E7]/78 backdrop-blur-[1px]" />
+      </div>
 
-          <div className="w-full lg:w-72 xl:w-80 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-            <img
-              src="/dashboard-bg.jpg"
-              alt="Lush Indian agricultural fields"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-        </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* 1. Welcome Header & Module Banner */}
+        <ModuleHeroBanner
+          moduleNumber={1}
+          moduleLabel="Module 1 • Farmer Profile & Smart Farm Dashboard"
+          title={`Welcome back, ${profile.name.split(' ')[0]}!`}
+          description={`Live telemetry, individual multi-field agronomic records, crop growth tracking, and smart reminders for your ${profile.totalLandAreaAcres} acres in ${profile.district}.`}
+          imageUrl="/agronex-hero-backdrop-2k.jpg"
+          imageAlt="Indian farmer and agricultural drone over green fields"
+        >
+          <button
+            onClick={() => onNavigate('spray-advisor')}
+            className="px-4 py-2.5 rounded-xl bg-white/95 hover:bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-xs"
+          >
+            <Sparkles className="w-4 h-4 text-[#397B50]" />
+            <span>Spray & Irrigate AI</span>
+          </button>
+          <button
+            onClick={handleOpenAddField}
+            className="px-5 py-2.5 rounded-xl bg-[#244C38] hover:bg-[#397B50] text-white font-bold text-xs transition flex items-center gap-2 shadow-sm cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add New Field</span>
+          </button>
+        </ModuleHeroBanner>
 
       {/* 2. Farmer Profile Card & Key Farm Telemetry Bento */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

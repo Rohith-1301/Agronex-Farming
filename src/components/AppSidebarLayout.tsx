@@ -182,12 +182,22 @@ export default function AppSidebarLayout({
           })}
         </nav>
 
-        {/* Bottom: Home Link + Farmer Profile */}
-        <div className="p-3 border-t border-[#E5EDE0] space-y-2 bg-[#F3F1E7]/50">
+        {/* Bottom: Sunlit Tractor Scenery + Home Link + Farmer Profile */}
+        <div className="relative p-3 border-t border-[#E5EDE0] space-y-2 overflow-hidden">
+          {!collapsed && (
+            <>
+              <img
+                src="/tractor-field-real.jpg"
+                alt="Sunlit farm tractor"
+                className="absolute inset-0 w-full h-full object-cover object-bottom opacity-85 pointer-events-none"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-white via-white/75 to-white/35 pointer-events-none" />
+            </>
+          )}
           <button
             onClick={() => onSelectTab('home')}
             title="Back to Homepage"
-            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#244C38] hover:bg-[#E5EDE0] transition cursor-pointer ${
+            className={`relative z-10 w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#244C38] bg-white/90 hover:bg-white border border-[#D4DFCD] shadow-xs transition cursor-pointer ${
               collapsed ? 'justify-center' : ''
             }`}
           >
@@ -197,7 +207,7 @@ export default function AppSidebarLayout({
 
           <button
             onClick={isLoggedIn ? () => onSelectTab('dashboard') : onOpenLoginModal}
-            className={`w-full flex items-center gap-2.5 p-2 rounded-2xl bg-white border border-[#D4DFCD] hover:border-[#8EAD83] transition cursor-pointer ${
+            className={`relative z-10 w-full flex items-center gap-2.5 p-2 rounded-2xl bg-white/95 border border-[#D4DFCD] hover:border-[#8EAD83] shadow-xs transition cursor-pointer ${
               collapsed ? 'justify-center' : ''
             }`}
           >

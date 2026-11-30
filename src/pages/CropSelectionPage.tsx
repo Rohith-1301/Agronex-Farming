@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useFarmer } from '../context/FarmerContext';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import {
   recommendCropsForField,
   allCropsDatabase,
@@ -172,69 +173,52 @@ export default function CropSelectionPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="flex-1 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
-            <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
-              2
-            </span>
-            <span>Module 2 • AI Precision Crop Selection & Growth Timeline</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
-            Crop Selection & Phenological Timeline
-          </h1>
-          <p className="text-sm text-[#59665D] max-w-2xl">
-            Intelligent field-specific crop matching, rotation optimization, and authentic stage-by-stage growth telemetry tailored for Indian farmland.
-          </p>
+      <ModuleHeroBanner
+        moduleNumber={2}
+        moduleLabel="Module 2 • AI Precision Crop Selection & Growth Timeline"
+        title="Crop Selection & Phenological Timeline"
+        description="Intelligent field-specific crop matching, rotation optimization, and authentic stage-by-stage growth telemetry tailored for Indian farmland."
+        imageUrl={activeCropDossier?.imageUrl || '/crops/paddy.jpg'}
+        imageAlt="Crop selection field"
+      >
+        <div className="inline-flex flex-wrap items-center gap-1.5 bg-white/90 backdrop-blur-sm p-1.5 rounded-2xl border border-[#C6D6BE]">
+          <button
+            onClick={() => setActiveView('recommendations')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              activeView === 'recommendations'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>AI Recommendations</span>
+          </button>
 
-          {/* View Switcher Tabs */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD]">
-            <button
-              onClick={() => setActiveView('recommendations')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                activeView === 'recommendations'
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>AI Recommendations</span>
-            </button>
+          <button
+            onClick={() => setActiveView('timeline')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              activeView === 'timeline'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+            }`}
+          >
+            <Clock className="w-4 h-4" />
+            <span>Growth Timeline</span>
+          </button>
 
-            <button
-              onClick={() => setActiveView('timeline')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                activeView === 'timeline'
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <Clock className="w-4 h-4" />
-              <span>Growth Timeline</span>
-            </button>
-
-            <button
-              onClick={() => setActiveView('crop-dossier')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                activeView === 'crop-dossier'
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <FileText className="w-4 h-4" />
-              <span>Crop Dossier</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setActiveView('crop-dossier')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              activeView === 'crop-dossier'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+            }`}
+          >
+            <FileText className="w-4 h-4" />
+            <span>Crop Dossier</span>
+          </button>
         </div>
-
-        <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-          <img
-            src={activeCropDossier?.imageUrl || '/crops/paddy.jpg'}
-            alt="Crop selection field"
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-      </div>
+      </ModuleHeroBanner>
 
       {/* 2. Interactive Field Selector Bar (Shows all 4 fields with exact crop and soil) */}
       <div className="space-y-3">

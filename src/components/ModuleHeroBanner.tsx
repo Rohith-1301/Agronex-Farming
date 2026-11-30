@@ -1,0 +1,55 @@
+import React from 'react';
+
+interface ModuleHeroBannerProps {
+  moduleNumber: string | number;
+  moduleLabel: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
+  children?: React.ReactNode;
+}
+
+export default function ModuleHeroBanner({
+  moduleNumber,
+  moduleLabel,
+  title,
+  description,
+  imageUrl,
+  imageAlt,
+  children
+}: ModuleHeroBannerProps) {
+  return (
+    <div className="relative rounded-3xl overflow-hidden border border-[#C6D6BE] shadow-card bg-white min-h-[210px] sm:min-h-[235px] flex items-center">
+      {/* Full-bleed Vivid Agricultural Scene */}
+      <img
+        src={imageUrl}
+        alt={imageAlt}
+        className="absolute inset-0 w-full h-full object-cover object-center"
+      />
+
+      {/* Smooth Left-to-Right Warm Ivory Readability Fade (keeps right half vivid & realistic) */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF7] via-[#F3F1E7]/90 sm:via-[#F3F1E7]/78 to-transparent" />
+
+      {/* Content Overlay */}
+      <div className="relative z-10 w-full p-6 sm:p-8 lg:p-9 max-w-3xl space-y-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0]/95 border border-[#C6D6BE] text-[#244C38] text-[11px] font-bold tracking-wide uppercase shadow-xs">
+          <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
+            {moduleNumber}
+          </span>
+          <span>{moduleLabel}</span>
+        </div>
+
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1A3325] tracking-tight leading-tight">
+          {title}
+        </h1>
+
+        <p className="text-xs sm:text-sm text-[#344A3D] font-medium leading-relaxed max-w-xl">
+          {description}
+        </p>
+
+        {children && <div className="pt-1.5 flex flex-wrap items-center gap-2.5">{children}</div>}
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useFarmer } from '../context/FarmerContext';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import { DiseaseDetectionResult, StageNutrientSchedule } from '../types';
 import {
   cropDiseasesDatabase,
@@ -522,57 +523,40 @@ export default function CropDoctorPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="flex-1 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold tracking-wide uppercase">
-            <span className="w-4 h-4 rounded-full bg-[#244C38] text-white flex items-center justify-center font-mono text-[10px]">
-              3
-            </span>
-            <span>Module 3 • AI Crop Doctor & Exact Medicine Recommendation</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
-            AI Crop Doctor & Clinical Medicine Advisor
-          </h1>
-          <p className="text-sm text-[#59665D] max-w-2xl">
-            Accurate computer-vision plant pathology, verified ICAR/TNAU certified chemical & organic medicines, precise dosages, and tailored field fertilizer schedules.
-          </p>
+      <ModuleHeroBanner
+        moduleNumber={3}
+        moduleLabel="Module 3 • AI Crop Doctor & Exact Medicine Recommendation"
+        title="AI Crop Doctor & Clinical Medicine Advisor"
+        description="Accurate computer-vision plant pathology, verified ICAR/TNAU certified chemical & organic medicines, precise dosages, and tailored field fertilizer schedules."
+        imageUrl="/paddy-macro.jpg"
+        imageAlt="Plant pathology close-up"
+      >
+        <div className="inline-flex flex-wrap items-center gap-1.5 bg-white/90 backdrop-blur-sm p-1.5 rounded-2xl border border-[#C6D6BE]">
+          <button
+            onClick={() => setActiveTab('disease-doctor')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              activeTab === 'disease-doctor'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+            }`}
+          >
+            <Camera className="w-4 h-4" />
+            <span>Disease Doctor & Store</span>
+          </button>
 
-          {/* View Switcher: Crop Doctor vs Fertilizer Schedule */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] p-1.5 rounded-2xl border border-[#D4DFCD]">
-            <button
-              onClick={() => setActiveTab('disease-doctor')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                activeTab === 'disease-doctor'
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <Camera className="w-4 h-4" />
-              <span>Disease Doctor & Store</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('fertilizer-advisor')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                activeTab === 'fertilizer-advisor'
-                  ? 'bg-[#244C38] text-white shadow-sm'
-                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-              }`}
-            >
-              <Sprout className="w-4 h-4" />
-              <span>Field Fertilizer Schedule</span>
-            </button>
-          </div>
+          <button
+            onClick={() => setActiveTab('fertilizer-advisor')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              activeTab === 'fertilizer-advisor'
+                ? 'bg-[#244C38] text-white shadow-sm'
+                : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+            }`}
+          >
+            <Sprout className="w-4 h-4" />
+            <span>Field Fertilizer Schedule</span>
+          </button>
         </div>
-
-        <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-          <img
-            src="/paddy-macro.jpg"
-            alt="Plant pathology close-up"
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-      </div>
+      </ModuleHeroBanner>
 
       {/* 2. FIELD CONTEXT BAR */}
       <div className="bg-white border border-[#D4DFCD] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm">

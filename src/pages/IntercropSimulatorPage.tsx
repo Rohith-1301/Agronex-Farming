@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useFarmer } from '../context/FarmerContext';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import { getFieldCropImage } from '../utils/cropImages';
 import {
   Sprout,
@@ -367,28 +368,14 @@ export default function IntercropSimulatorPage() {
     <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. HEADER */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex-1 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
-              <span>Module 8 • AI Intercropping & What-If Risk Simulator</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
-              Long-Duration Intercropping & Risk Lab
-            </h1>
-            <p className="text-sm text-[#59665D] max-w-2xl">
-              Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios.
-            </p>
-          </div>
-
-          <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-            <img
-              src="/crops/sugarcane.jpg"
-              alt="Long-duration sugarcane intercropping field"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-        </div>
+        <ModuleHeroBanner
+          moduleNumber={8}
+          moduleLabel="Module 8 • AI Intercropping & What-If Risk Simulator"
+          title="Long-Duration Intercropping & Risk Lab"
+          description="Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios."
+          imageUrl="/crops/sugarcane.jpg"
+          imageAlt="Long-duration sugarcane intercropping field"
+        />
 
         {/* 2. YOUR FARM FIELDS FILTER (Shows Long-Duration Eligible vs Short-Duration Monocrop) */}
         <div className="space-y-3">

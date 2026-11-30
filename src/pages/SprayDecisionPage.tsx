@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useFarmer } from '../context/FarmerContext';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import { getFieldCropImage } from '../utils/cropImages';
 import {
   CloudRain,
@@ -313,37 +314,22 @@ export default function SprayDecisionPage() {
         )}
 
         {/* 1. HEADER */}
-        <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex-1 space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#397B50]" />
-              <span>Module 7 • AI Spray & Irrigation Timing Copilot</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-[#244C38] tracking-tight">
-              Should I Spray or Irrigate Today?
-            </h1>
-            <p className="text-sm text-[#59665D] max-w-2xl">
-              Real-time AI decision engine analyzing wind drift, rain wash-off risk, temperature evaporation, and soil moisture—automatically syncing optimal spray windows to your Farm Reminders.
-            </p>
-            <div className="pt-1">
-              <button
-                onClick={handleScheduleSprayReminder}
-                className="px-5 py-3 rounded-2xl bg-[#244C38] hover:bg-[#397B50] text-white font-black text-xs uppercase tracking-wider shadow-sm inline-flex items-center gap-2 cursor-pointer transition"
-              >
-                <BellPlus className="w-4 h-4 text-[#D5A64A]" />
-                <span>Add Window to Reminders</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="w-full lg:w-72 h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-            <img
-              src="/smart-sluice-iot.jpg"
-              alt="Smart irrigation and precision spraying"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
-        </div>
+        <ModuleHeroBanner
+          moduleNumber={7}
+          moduleLabel="Module 7 • AI Spray & Irrigation Timing Copilot"
+          title="Should I Spray or Irrigate Today?"
+          description="Real-time AI decision engine analyzing wind drift, rain wash-off risk, temperature evaporation, and soil moisture—automatically syncing optimal spray windows to your Farm Reminders."
+          imageUrl="/smart-sluice-iot.jpg"
+          imageAlt="Smart irrigation and precision spraying"
+        >
+          <button
+            onClick={handleScheduleSprayReminder}
+            className="px-5 py-3 rounded-2xl bg-[#244C38] hover:bg-[#397B50] text-white font-black text-xs uppercase tracking-wider shadow-sm inline-flex items-center gap-2 cursor-pointer transition"
+          >
+            <BellPlus className="w-4 h-4 text-[#D5A64A]" />
+            <span>Add Window to Reminders</span>
+          </button>
+        </ModuleHeroBanner>
 
         {/* 2. FIELD SELECTOR STRIP */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">

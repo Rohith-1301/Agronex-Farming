@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useFarmer } from '../context/FarmerContext';
+import ModuleHeroBanner from '../components/ModuleHeroBanner';
 import { Language } from '../types';
 import {
   Bot,
@@ -204,59 +205,38 @@ Thank you for your question. Based on your active farm profile in **${profile.di
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* 1. Header Banner */}
-      <div className="bg-white border border-[#D4DFCD] rounded-3xl p-6 sm:p-7 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="flex-1 space-y-3">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#244C38] flex items-center justify-center text-white shadow-sm shrink-0">
-              <Bot className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E5EDE0] border border-[#C6D6BE] text-[#244C38] text-[10px] font-bold uppercase tracking-wider mb-1">
-                <span>Module 4 • Multilingual Farm Copilot</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-[#244C38] tracking-tight">
-                AGRI AI Assistant
-              </h1>
-              <p className="text-xs text-[#59665D] font-medium">
-                Your Smart Farming Guide — Voice & Text Advisory
-              </p>
-            </div>
-          </div>
-
-          {/* Language Selection Bar */}
-          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] border border-[#D4DFCD] p-1.5 rounded-2xl">
-            {[
-              { code: 'en' as Language, label: 'English', flag: '🇬🇧' },
-              { code: 'ta' as Language, label: 'Tamil', flag: '🇮🇳' },
-              { code: 'hi' as Language, label: 'Hindi', flag: '🇮🇳' },
-              { code: 'te' as Language, label: 'Telugu', flag: '🇮🇳' },
-              { code: 'kn' as Language, label: 'Kannada', flag: '🇮🇳' },
-              { code: 'ml' as Language, label: 'Malayalam', flag: '🇮🇳' }
-            ].map((l) => (
-              <button
-                key={l.code}
-                onClick={() => setActiveLang(l.code)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  activeLang === l.code
-                    ? 'bg-[#244C38] text-white shadow-sm'
-                    : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
-                }`}
-              >
-                <span>{l.flag}</span>
-                <span>{l.label}</span>
-              </button>
-            ))}
-          </div>
+      <ModuleHeroBanner
+        moduleNumber={4}
+        moduleLabel="Module 4 • Multilingual Farm Copilot"
+        title="AGRI AI Assistant"
+        description="Your Smart Farming Guide — Voice & Text Advisory tailored to your farm plots, weather, and TNAU/ICAR datasets."
+        imageUrl="/tractor-field-real.jpg"
+        imageAlt="Agricultural tractor in green field"
+      >
+        <div className="inline-flex flex-wrap items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-[#C6D6BE] p-1.5 rounded-2xl">
+          {[
+            { code: 'en' as Language, label: 'English', flag: '🇬🇧' },
+            { code: 'ta' as Language, label: 'Tamil', flag: '🇮🇳' },
+            { code: 'hi' as Language, label: 'Hindi', flag: '🇮🇳' },
+            { code: 'te' as Language, label: 'Telugu', flag: '🇮🇳' },
+            { code: 'kn' as Language, label: 'Kannada', flag: '🇮🇳' },
+            { code: 'ml' as Language, label: 'Malayalam', flag: '🇮🇳' }
+          ].map((l) => (
+            <button
+              key={l.code}
+              onClick={() => setActiveLang(l.code)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                activeLang === l.code
+                  ? 'bg-[#244C38] text-white shadow-sm'
+                  : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]'
+              }`}
+            >
+              <span>{l.flag}</span>
+              <span>{l.label}</span>
+            </button>
+          ))}
         </div>
-
-        <div className="w-full lg:w-72 h-32 sm:h-36 rounded-2xl overflow-hidden border border-[#C6D6BE] shadow-sm shrink-0">
-          <img
-            src="/tractor-field-real.jpg"
-            alt="Agricultural tractor in green field"
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-      </div>
+      </ModuleHeroBanner>
 
       {/* 2. Mascot Greeting Card matching Reference Screen 3 */}
       <div className="bg-white/90 backdrop-blur-md border border-[#D4DFCD] rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-center gap-6">
