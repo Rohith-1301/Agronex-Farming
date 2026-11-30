@@ -7,6 +7,7 @@ interface ModuleHeroBannerProps {
   description: string;
   imageUrl: string;
   imageAlt: string;
+  imagePositionClass?: string;
   children?: React.ReactNode;
 }
 
@@ -17,6 +18,7 @@ export default function ModuleHeroBanner({
   description,
   imageUrl,
   imageAlt,
+  imagePositionClass = 'object-center',
   children
 }: ModuleHeroBannerProps) {
   return (
@@ -25,7 +27,7 @@ export default function ModuleHeroBanner({
       <img
         src={imageUrl}
         alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover object-[75%_18%]"
+        className={`absolute inset-0 w-full h-full object-cover ${imagePositionClass}`}
       />
 
       {/* Smooth Left-to-Right Warm Ivory Readability Fade (keeps farmer, turban & drone vivid) */}

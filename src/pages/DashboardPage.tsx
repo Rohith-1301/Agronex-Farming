@@ -211,6 +211,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
           description={`Live telemetry, individual multi-field agronomic records, crop growth tracking, and smart reminders for your ${profile.totalLandAreaAcres} acres in ${profile.district}.`}
           imageUrl="/agronex-hero-backdrop-2k.jpg"
           imageAlt="Indian farmer and agricultural drone over green fields"
+          imagePositionClass="object-[82%_14%]"
         >
           <button
             onClick={() => onNavigate('spray-advisor')}

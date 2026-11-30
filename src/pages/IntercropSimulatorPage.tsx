@@ -387,6 +387,7 @@ export default function IntercropSimulatorPage() {
           description="Exclusively recommends compatible intercrops for long-duration crops (Sugarcane, Banana, Coconut, Turmeric) and simulates net farm profit under drought, flood, pest, or market-crash scenarios."
           imageUrl="/agronex-hero-backdrop-2k.jpg"
           imageAlt="Indian farmer and agricultural drone over sunlit green fields"
+          imagePositionClass="object-[82%_14%]"
         >
           <a
             href="#intercrop-lab"
