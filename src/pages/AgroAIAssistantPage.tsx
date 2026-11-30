@@ -207,22 +207,22 @@ Thank you for your question. Based on your active farm profile in **${profile.di
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-900/50 pb-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-green-400 p-0.5 shadow-lg shadow-emerald-950/50">
-            <div className="w-full h-full bg-[#031107] rounded-[14px] flex items-center justify-center text-emerald-400">
+            <div className="w-full h-full bg-[#031107] rounded-[14px] flex items-center justify-center text-[#397B50]">
               <Bot className="w-6 h-6 animate-pulse" />
             </div>
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#244C38] tracking-tight">
               AGRI AI Assistant
             </h1>
-            <p className="text-xs text-emerald-400/90 font-medium">
+            <p className="text-xs text-[#397B50]/90 font-medium">
               Your Smart Farming Guide
             </p>
           </div>
         </div>
 
         {/* Language Selection Bar with Flag Icons matching Screen 3 */}
-        <div className="flex items-center gap-1.5 bg-[#06180e] border border-emerald-900/80 p-1.5 rounded-2xl self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 bg-white border border-[#D4DFCD] p-1.5 rounded-2xl self-start sm:self-auto">
           {[
             { code: 'en' as Language, label: 'English', flag: '🇬🇧' },
             { code: 'ta' as Language, label: 'Tamil', flag: '🇮🇳' },
@@ -237,7 +237,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                 activeLang === l.code
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-gray-400 hover:text-white'
+                  : 'text-[#68766C] hover:text-white'
               }`}
             >
               <span>{l.flag}</span>
@@ -248,32 +248,32 @@ Thank you for your question. Based on your active farm profile in **${profile.di
       </div>
 
       {/* 2. Mascot Greeting Card matching Reference Screen 3 */}
-      <div className="bg-[#05150c]/90 backdrop-blur-md border border-emerald-900/70 rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-center gap-6">
-        <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-4xl shadow-inner shrink-0">
+      <div className="bg-white/90 backdrop-blur-md border border-[#D4DFCD] rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-center gap-6">
+        <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-[#C6D6BE] flex items-center justify-center text-4xl shadow-inner shrink-0">
           🤖🌾
         </div>
         <div className="space-y-3 flex-1 text-center sm:text-left">
-          <div className="bg-[#030e07] border border-emerald-800/80 rounded-2xl p-4 text-xs sm:text-sm text-gray-200 relative inline-block shadow-md">
-            <span className="font-bold text-emerald-400 block mb-1">Hello Ramesh! 🌱</span>
+          <div className="bg-[#F3F1E7] border border-[#C6D6BE]/80 rounded-2xl p-4 text-xs sm:text-sm text-[#1A3325] relative inline-block shadow-md">
+            <span className="font-bold text-[#397B50] block mb-1">Hello Ramesh! 🌱</span>
             <span>How can I help you today? Ask anything about farming, soil nutrients, pests, or government schemes...</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
             <button
               onClick={() => setInputQuery('When should I water my paddy field in Field 1?')}
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/5 hover:border-emerald-500/40 text-emerald-300 text-xs font-semibold transition"
+              className="px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-emerald-500/20 border border-[#D4DFCD] hover:border-[#8EAD83] text-[#244C38] text-xs font-semibold transition"
             >
               🍃 When to irrigate paddy?
             </button>
             <button
               onClick={() => setInputQuery('Which fertilizer dose should I apply for Field 1 Paddy?')}
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/5 hover:border-emerald-500/40 text-emerald-300 text-xs font-semibold transition"
+              className="px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-emerald-500/20 border border-[#D4DFCD] hover:border-[#8EAD83] text-[#244C38] text-xs font-semibold transition"
             >
               🌾 Which fertilizer to use?
             </button>
             <button
               onClick={() => setInputQuery('Which government schemes and subsidies match my farm in Thanjavur?')}
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/5 hover:border-emerald-500/40 text-emerald-300 text-xs font-semibold transition"
+              className="px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-emerald-500/20 border border-[#D4DFCD] hover:border-[#8EAD83] text-[#244C38] text-xs font-semibold transition"
             >
               🏛️ Government schemes?
             </button>
@@ -282,29 +282,29 @@ Thank you for your question. Based on your active farm profile in **${profile.di
       </div>
 
       {/* 2. Connected Data Context Pill Banner */}
-      <div className="bg-[#05170d] border border-emerald-800/80 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-300">
-        <div className="flex items-center gap-2 text-emerald-400 font-bold">
+      <div className="bg-[#05170d] border border-[#C6D6BE]/80 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-[#344A3D]">
+        <div className="flex items-center gap-2 text-[#397B50] font-bold">
           <Sparkles className="w-4 h-4" />
           <span>Active RAG Context:</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5 font-mono">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F3F1E7] border border-[#D4DFCD] font-mono">
             Farmer: {profile.name} ({profile.district})
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5 font-mono">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F3F1E7] border border-[#D4DFCD] font-mono">
             Holding: {profile.totalLandAreaAcres} Acres • 4 Plots
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-white/5 font-mono">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F3F1E7] border border-[#D4DFCD] font-mono">
             Live Weather: 31°C (Partly Cloudy)
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-bold">
+          <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-[#244C38] border border-emerald-500/20 font-bold">
             TNAU & ICAR Knowledge Base Connected
           </span>
         </div>
       </div>
 
       {/* 3. Main Chat Container */}
-      <div className="bg-[#06160c] border border-emerald-900/60 rounded-3xl shadow-2xl flex flex-col h-[650px] overflow-hidden">
+      <div className="bg-white border border-[#D4DFCD] rounded-3xl shadow-2xl flex flex-col h-[650px] overflow-hidden">
         {/* Messages Stream */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 scrollbar-thin">
           {messages.map((msg) => (
@@ -316,7 +316,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
             >
               {msg.sender === 'assistant' && (
                 <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 to-green-400 p-0.5 shadow-md shrink-0">
-                  <div className="w-full h-full bg-[#031107] rounded-[14px] flex items-center justify-center text-emerald-400">
+                  <div className="w-full h-full bg-[#031107] rounded-[14px] flex items-center justify-center text-[#397B50]">
                     <Bot className="w-5 h-5" />
                   </div>
                 </div>
@@ -326,7 +326,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
                 className={`max-w-2xl rounded-3xl p-4 sm:p-5 text-xs sm:text-sm leading-relaxed shadow-lg relative group ${
                   msg.sender === 'user'
                     ? 'bg-emerald-600 text-white rounded-tr-none'
-                    : 'bg-[#041208] border border-emerald-800/80 text-gray-200 rounded-tl-none'
+                    : 'bg-[#041208] border border-[#C6D6BE]/80 text-[#1A3325] rounded-tl-none'
                 }`}
               >
                 <div className="whitespace-pre-line">{msg.text}</div>
@@ -335,7 +335,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
                   className={`flex items-center justify-between gap-4 mt-2 pt-2 border-t text-[10px] ${
                     msg.sender === 'user'
                       ? 'border-emerald-500/50 text-emerald-100'
-                      : 'border-white/5 text-gray-400'
+                      : 'border-[#D4DFCD] text-[#68766C]'
                   }`}
                 >
                   <span>{msg.timestamp}</span>
@@ -343,7 +343,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
                   {msg.sender === 'assistant' && (
                     <button
                       onClick={() => handleVoiceReadout(msg.text)}
-                      className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-bold"
+                      className="text-[#397B50] hover:text-[#244C38] flex items-center gap-1 font-bold"
                       title="Read aloud"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
@@ -354,7 +354,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               </div>
 
               {msg.sender === 'user' && (
-                <div className="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center text-white font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-2xl bg-[#E5EDE0]/70 flex items-center justify-center text-[#244C38] font-bold text-xs shrink-0">
                   {profile.name.charAt(0)}
                 </div>
               )}
@@ -363,11 +363,11 @@ Thank you for your question. Based on your active farm profile in **${profile.di
 
           {isTyping && (
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-2xl bg-emerald-500/20 text-[#397B50] flex items-center justify-center">
                 <Bot className="w-5 h-5 animate-spin" />
               </div>
-              <div className="bg-[#041208] border border-emerald-800/80 rounded-2xl p-4 text-xs text-gray-400 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+              <div className="bg-[#041208] border border-[#C6D6BE]/80 rounded-2xl p-4 text-xs text-[#68766C] flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#397B50] animate-pulse" />
                 <span>AGRI AI is synthesizing farm records & agronomic knowledge...</span>
               </div>
             </div>
@@ -377,8 +377,8 @@ Thank you for your question. Based on your active farm profile in **${profile.di
         </div>
 
         {/* Quick Suggestion Pills */}
-        <div className="px-4 py-2 border-t border-emerald-900/60 bg-[#030e07] flex items-center gap-2 overflow-x-auto scrollbar-thin">
-          <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider shrink-0">
+        <div className="px-4 py-2 border-t border-[#D4DFCD] bg-[#F3F1E7] flex items-center gap-2 overflow-x-auto scrollbar-thin">
+          <span className="text-[10px] font-bold text-[#68766C] uppercase tracking-wider shrink-0">
             Suggested Queries:
           </span>
           {promptPills.map((pill, idx) => (
@@ -387,7 +387,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               onClick={() => {
                 setInputQuery(pill.query);
               }}
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/5 hover:border-emerald-500/40 text-gray-300 hover:text-emerald-300 text-[11px] whitespace-nowrap transition"
+              className="px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-emerald-500/20 border border-[#D4DFCD] hover:border-[#8EAD83] text-[#344A3D] hover:text-[#244C38] text-[11px] whitespace-nowrap transition"
             >
               {pill.label}
             </button>
@@ -395,7 +395,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 bg-[#041008] border-t border-emerald-900/60">
+        <div className="p-4 bg-[#F3F1E7] border-t border-[#D4DFCD]">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -408,7 +408,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               value={inputQuery}
               onChange={(e) => setInputQuery(e.target.value)}
               placeholder="Ask anything about your crops, irrigation, fertilizer dosage, schemes or profit... (e.g. When should I water Field 1?)"
-              className="flex-1 bg-[#020b06] border border-emerald-800 rounded-2xl px-4 py-3.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              className="flex-1 bg-white border border-[#C6D6BE] rounded-2xl px-4 py-3.5 text-xs sm:text-sm text-[#244C38] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-400"
             />
 
             <button

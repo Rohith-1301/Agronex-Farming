@@ -6,24 +6,12 @@ import {
   X,
   Bell,
   Globe,
-  User,
-  Sprout,
-  Activity,
-  Droplets,
-  Coins,
-  Landmark,
-  Bot,
   CheckCircle2,
   Sparkles,
   ChevronDown,
-  Clock,
-  AlertTriangle,
   ArrowRight,
-  ExternalLink,
-  ShieldCheck,
-  Download,
   FileSpreadsheet,
-  Github
+  Download
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -42,61 +30,58 @@ export default function Navbar({
   currentLang,
   onSelectLang,
   onOpenLoginModal,
-  isLoggedIn,
-  userName
+  isLoggedIn
 }: NavbarProps) {
-  const { profile, notifications, completeNotification, snoozeNotification, dismissNotification } = useFarmer();
+  const { profile, notifications, completeNotification, snoozeNotification } = useFarmer();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   const activeNotifs = notifications.filter((n) => n.status === 'active');
 
-  // The 6 Main Modules + Home
   const navItems = [
     {
       id: 'home',
-      label: currentLang === 'ta' ? 'முகப்பு' : currentLang === 'hi' ? 'होम' : 'Home',
-      badge: null
+      label: currentLang === 'ta' ? 'முகப்பு' : currentLang === 'hi' ? 'होम' : 'Home'
     },
     {
       id: 'dashboard',
-      label: currentLang === 'ta' ? 'பண்ணை டாஷ்போர்டு' : currentLang === 'hi' ? 'फार्म डैशबोर्ड' : 'Farm Dashboard',
+      label: currentLang === 'ta' ? 'பண்ணை டாஷ்போர்டு' : currentLang === 'hi' ? 'फार्म डैशबोर्ड' : 'Dashboard',
       moduleNum: '1'
     },
     {
       id: 'crop-selection',
-      label: currentLang === 'ta' ? 'பயிர் தேர்வு & வளர்ச்சி' : currentLang === 'hi' ? 'फसल चयन व विकास' : 'Crop Selection',
+      label: currentLang === 'ta' ? 'பயிர் தேர்வு' : currentLang === 'hi' ? 'फसल चयन' : 'Crop Selection',
       moduleNum: '2'
     },
     {
       id: 'crop-doctor',
-      label: currentLang === 'ta' ? 'AI பயிர் மருத்துவர்' : currentLang === 'hi' ? 'AI फसल डॉक्टर' : 'AI Crop Doctor',
+      label: currentLang === 'ta' ? 'பயிர் மருத்துவர்' : currentLang === 'hi' ? 'फसल डॉक्टर' : 'Crop Doctor',
       moduleNum: '3'
     },
     {
       id: 'agro-ai',
-      label: currentLang === 'ta' ? 'AGRI AI உதவியாளர்' : currentLang === 'hi' ? 'एग्री AI सहायक' : 'AGRI AI Assistant',
+      label: currentLang === 'ta' ? 'AGRI AI' : currentLang === 'hi' ? 'एग्री AI' : 'AGRI AI',
       moduleNum: '4'
     },
     {
       id: 'schemes',
-      label: currentLang === 'ta' ? 'அரசு திட்டங்கள்' : currentLang === 'hi' ? 'सरकारी योजनाएं' : 'Govt Schemes',
+      label: currentLang === 'ta' ? 'அரசு திட்டங்கள்' : currentLang === 'hi' ? 'योजनाएं' : 'Schemes',
       moduleNum: '5'
     },
     {
       id: 'profit-calc',
-      label: currentLang === 'ta' ? 'லாபக் கணிப்பான்' : currentLang === 'hi' ? 'लाभ और हानि कैलकुलेटर' : 'Profit & Loss',
+      label: currentLang === 'ta' ? 'லாபக் கணக்கு' : currentLang === 'hi' ? 'लाभ-हानि' : 'Profit & Loss',
       moduleNum: '6'
     },
     {
       id: 'spray-advisor',
-      label: currentLang === 'ta' ? 'தெளிப்பு ஆலோசகர்' : currentLang === 'hi' ? 'स्प्रे और सिंचाई AI' : 'Spray & Irrigate',
+      label: currentLang === 'ta' ? 'தெளிப்பு AI' : currentLang === 'hi' ? 'स्प्रे AI' : 'Spray AI',
       moduleNum: '7'
     },
     {
       id: 'intercrop-sim',
-      label: currentLang === 'ta' ? 'ஊடுபயிர் & ஆபத்து' : currentLang === 'hi' ? 'अंतरफसल व जोखिम AI' : 'Intercrop & Risk',
+      label: currentLang === 'ta' ? 'ஊடுபயிர் AI' : currentLang === 'hi' ? 'अंतरफसल' : 'Intercrop AI',
       moduleNum: '8'
     }
   ];
@@ -111,17 +96,16 @@ export default function Navbar({
 
   const activeLangObj = languages.find((l) => l.code === currentLang) || languages[0];
 
-  // If on public HomePage, render a crisp sticky light navbar ABOVE the hero (never overlapping the drone/farmer)
-  if (currentTab === 'home') {
-    return (
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-emerald-200/80 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-          {/* Left: Brand Logo & Tagline */}
+  return (
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D4DFCD] shadow-sm">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6">
+        <div className="flex items-center justify-between h-16 sm:h-[70px] gap-2">
+          {/* 1. Official AGRONEX Brand Identity */}
           <div
             onClick={() => onSelectTab('home')}
-            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0"
+            className="flex items-center gap-2.5 cursor-pointer group shrink-0"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-50 border border-emerald-500/30 flex items-center justify-center p-1 shadow-xs group-hover:scale-105 transition">
+            <div className="w-10 h-10 rounded-2xl overflow-hidden border border-[#C6D6BE] bg-[#F3F1E7] flex items-center justify-center p-0.5 shadow-xs group-hover:scale-105 transition">
               <img
                 src="/agronex-logo.jpg"
                 alt="AGRONEX Logo"
@@ -133,192 +117,39 @@ export default function Navbar({
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-lg sm:text-xl font-black text-gray-900 tracking-tight font-sans">
+                <span className="text-lg sm:text-xl font-black text-[#244C38] tracking-tight">
                   AGRONEX
                 </span>
-                <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-emerald-600 text-white uppercase tracking-wider">
+                <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-[#E5EDE0] text-[#244C38] border border-[#C6D6BE] uppercase tracking-wider">
                   AI
                 </span>
               </div>
-              <p className="text-[10px] text-gray-500 font-semibold tracking-wide hidden sm:block">
+              <p className="text-[10px] text-[#68766C] font-semibold tracking-wide hidden sm:block">
                 Smart Farming. Smarter Future.
               </p>
             </div>
           </div>
 
-          {/* Center: Real Website Quick Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            <button
-              onClick={() => onSelectTab('home')}
-              className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-sm transition cursor-pointer"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => onSelectTab('dashboard')}
-              className="px-3 py-1.5 rounded-full text-gray-700 hover:text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer"
-            >
-              Dashboard
-            </button>
-            <button
-              onClick={() => onSelectTab('crop-doctor')}
-              className="px-3 py-1.5 rounded-full text-gray-700 hover:text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer"
-            >
-              Crop Doctor
-            </button>
-            <button
-              onClick={() => onSelectTab('schemes')}
-              className="px-3 py-1.5 rounded-full text-gray-700 hover:text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer"
-            >
-              Schemes (20)
-            </button>
-            <button
-              onClick={() => onSelectTab('spray-advisor')}
-              className="px-3 py-1.5 rounded-full text-gray-700 hover:text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer"
-            >
-              Spray AI
-            </button>
-            <button
-              onClick={() => onSelectTab('intercrop-sim')}
-              className="px-3 py-1.5 rounded-full text-gray-700 hover:text-emerald-700 hover:bg-emerald-50 font-bold text-xs transition cursor-pointer"
-            >
-              Intercrop AI
-            </button>
-          </nav>
-
-          {/* Right: Language Selector & Profile/Login Button */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Language Selector */}
-            <div className="relative">
-              <button
-                onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200/80 text-gray-800 text-xs font-bold transition border border-gray-200/70 cursor-pointer"
-                title="Select Language"
-              >
-                <Globe className="w-3.5 h-3.5 text-emerald-600" />
-                <span>{activeLangObj.native}</span>
-                <ChevronDown className="w-3 h-3 text-gray-500" />
-              </button>
-
-              {langMenuOpen && (
-                <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded-2xl shadow-xl p-2 z-50 space-y-1 animate-fadeIn">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => {
-                        onSelectLang(lang.code);
-                        setLangMenuOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition ${
-                        currentLang === lang.code
-                          ? 'bg-emerald-600 text-white'
-                          : 'text-gray-700 hover:bg-emerald-50'
-                      }`}
-                    >
-                      <span>{lang.native}</span>
-                      <span className="text-[10px] text-gray-400">{lang.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Login / Farmer Profile Button */}
-            <button
-              onClick={onOpenLoginModal}
-              className="px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>{isLoggedIn ? (profile.name.split(' ')[0] || 'Profile') : 'Login'}</span>
-            </button>
-
-            {/* Mobile Hamburger */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-full bg-gray-100 text-gray-700 hover:text-black"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-200 bg-white px-4 py-3 space-y-1.5 text-gray-800 text-xs font-bold">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => {
-                  onSelectTab(item.id);
-                  setMobileMenuOpen(false);
-                }}
-                className={`w-full text-left px-4 py-2 rounded-xl flex items-center justify-between ${
-                  item.id === 'home' ? 'bg-emerald-600 text-white' : 'hover:bg-emerald-50'
-                }`}
-              >
-                <span>{item.label}</span>
-                <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-              </button>
-            ))}
-          </div>
-        )}
-      </header>
-    );
-  }
-
-  return (
-    <nav className="sticky top-0 z-50 bg-[#041008]/95 backdrop-blur-xl border-b border-emerald-900/60 shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* 1. Official AGRONEX Brand Logo */}
-          <div
-            onClick={() => onSelectTab('home')}
-            className="flex items-center gap-3 cursor-pointer group"
-          >
-            <div className="relative w-11 h-11 rounded-2xl overflow-hidden shadow-lg shadow-emerald-950/60 border border-emerald-500/40 group-hover:scale-105 transition bg-[#020a05] flex items-center justify-center p-0.5">
-              <img
-                src="/agronex-logo.jpg"
-                alt="AGRONEX Logo"
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  // Fallback icon if image path delayed
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-black text-white tracking-wider font-mono">
-                  AGRONEX
-                </span>
-                <span className="text-[9px] font-black px-1.5 py-0.5 rounded-md bg-gradient-to-r from-emerald-500 to-green-400 text-black uppercase tracking-wider shadow-sm">
-                  AI PRO
-                </span>
-              </div>
-              <p className="text-[10px] text-emerald-400 font-bold tracking-widest uppercase">
-                Smarter Farming • Greener Tomorrow
-              </p>
-            </div>
-          </div>
-
-          {/* 2. Desktop Navigation Menu (6 Modules) */}
-          <div className="hidden xl:flex items-center gap-1">
+          {/* 2. Unified Desktop Module Navigation */}
+          <div className="hidden xl:flex items-center gap-1 overflow-x-auto">
             {navItems.map((item) => {
               const isActive = currentTab === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => onSelectTab(item.id)}
-                  className={`relative px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/60 font-black'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
+                      ? 'bg-[#244C38] text-white shadow-sm'
+                      : 'text-[#344A3D] hover:text-[#244C38] hover:bg-[#E5EDE0]/70'
                   }`}
                 >
                   {item.moduleNum && (
                     <span
                       className={`w-4 h-4 rounded-full text-[9px] flex items-center justify-center font-mono ${
-                        isActive ? 'bg-white text-emerald-800' : 'bg-emerald-500/20 text-emerald-300'
+                        isActive
+                          ? 'bg-[#D5A64A] text-[#1A3325] font-black'
+                          : 'bg-[#E5EDE0] text-[#244C38]'
                       }`}
                     >
                       {item.moduleNum}
@@ -330,34 +161,33 @@ export default function Navbar({
             })}
           </div>
 
-          {/* 3. Right Toolbar: 1M1B Tracker, Language Switcher, Notifications Center, Farmer Profile */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* 1M1B Tracker Quick Download */}
+          {/* 3. Right Toolbar: Tracker, Language, Notifications, Profile */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <a
               href="/Rohith_AGRONEX_1M1B_Tracker.xlsx"
               download="Rohith_AGRONEX_1M1B_Tracker.xlsx"
-              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 transition shadow-sm"
-              title="Download 1M1B Green Internship Weekly Tracker (.xlsx)"
+              className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-[11px] font-bold text-[#244C38] transition"
+              title="Download 1M1B Weekly Tracker (.xlsx)"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
-              <span>1M1B Tracker</span>
-              <Download className="w-3 h-3 text-emerald-400/80 ml-0.5" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#397B50]" />
+              <span>Tracker</span>
+              <Download className="w-3 h-3" />
             </a>
 
-            {/* Language Switcher */}
+            {/* Language Selector */}
             <div className="relative">
               <button
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-200 transition"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-xs font-bold text-[#244C38] transition cursor-pointer"
                 title="Change Language"
               >
-                <Globe className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{languages.find((l) => l.code === currentLang)?.native || 'English'}</span>
-                <ChevronDown className="w-3 h-3 text-gray-400" />
+                <Globe className="w-3.5 h-3.5 text-[#397B50]" />
+                <span className="hidden sm:inline">{activeLangObj.native}</span>
+                <ChevronDown className="w-3 h-3 text-[#68766C]" />
               </button>
 
               {langMenuOpen && (
-                <div className="absolute right-0 mt-2 w-40 bg-[#06180e] border border-emerald-800/80 rounded-2xl shadow-2xl p-1.5 z-50 animate-fadeIn">
+                <div className="absolute right-0 mt-2 w-40 bg-white border border-[#D4DFCD] rounded-2xl shadow-lg p-1.5 z-50 space-y-1">
                   {languages.map((lang) => (
                     <button
                       key={lang.code}
@@ -365,14 +195,14 @@ export default function Navbar({
                         onSelectLang(lang.code);
                         setLangMenuOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition ${
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-between transition cursor-pointer ${
                         currentLang === lang.code
-                          ? 'bg-emerald-600 text-white'
-                          : 'text-gray-300 hover:text-white hover:bg-white/5'
+                          ? 'bg-[#244C38] text-white'
+                          : 'text-[#1A3325] hover:bg-[#E5EDE0]/70'
                       }`}
                     >
                       <span>{lang.native}</span>
-                      <span className="text-[10px] text-gray-400">{lang.label}</span>
+                      <span className="text-[10px] opacity-70">{lang.label}</span>
                     </button>
                   ))}
                 </div>
@@ -383,74 +213,74 @@ export default function Navbar({
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 transition"
+                className="relative p-2 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-[#244C38] transition cursor-pointer"
                 title="Smart Farm Notifications & Reminders"
               >
-                <Bell className="w-4 h-4 text-emerald-400" />
+                <Bell className="w-4 h-4 text-[#397B50]" />
                 {activeNotifs.length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 text-black text-[10px] font-black flex items-center justify-center animate-pulse">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D5A64A] text-[#1A3325] text-[9px] font-black flex items-center justify-center shadow-xs">
                     {activeNotifs.length}
                   </span>
                 )}
               </button>
 
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[#05150c] border border-emerald-700/60 rounded-3xl shadow-2xl p-4 z-50 space-y-3 animate-fadeIn">
-                  <div className="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-[#D4DFCD] rounded-3xl shadow-xl p-4 z-50 space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#E5EDE0] pb-2.5">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-400" />
-                      <h4 className="text-xs font-black text-white uppercase tracking-wider">
-                        Smart Farm Reminders ({activeNotifs.length})
+                      <Sparkles className="w-4 h-4 text-[#397B50]" />
+                      <h4 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
+                        Farm Reminders ({activeNotifs.length})
                       </h4>
                     </div>
                     <button
                       onClick={() => setNotificationsOpen(false)}
-                      className="text-gray-400 hover:text-white text-xs"
+                      className="text-[#68766C] hover:text-[#244C38] text-xs font-bold cursor-pointer"
                     >
                       Close
                     </button>
                   </div>
 
-                  <div className="max-h-80 overflow-y-auto space-y-2.5 pr-1 scrollbar-thin">
+                  <div className="max-h-80 overflow-y-auto space-y-2 pr-1">
                     {activeNotifs.length === 0 ? (
-                      <div className="text-center py-6 text-xs text-gray-400 space-y-1">
-                        <CheckCircle2 className="w-8 h-8 text-emerald-500/40 mx-auto" />
+                      <div className="text-center py-6 text-xs text-[#68766C] space-y-1">
+                        <CheckCircle2 className="w-8 h-8 text-[#8EAD83] mx-auto" />
                         <p>All field reminders completed!</p>
                       </div>
                     ) : (
                       activeNotifs.map((notif) => (
                         <div
                           key={notif.id}
-                          className="p-3 rounded-2xl bg-white/5 border border-white/5 space-y-2 text-xs"
+                          className="p-3 rounded-2xl bg-[#F3F1E7]/70 border border-[#D4DFCD] space-y-2 text-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="font-bold text-white line-clamp-1">{notif.title}</span>
-                            <span className="text-[10px] text-gray-400 whitespace-nowrap">{notif.date}</span>
+                            <span className="font-bold text-[#244C38] line-clamp-1">{notif.title}</span>
+                            <span className="text-[10px] text-[#68766C] whitespace-nowrap">{notif.date}</span>
                           </div>
-                          <p className="text-gray-300 text-[11px] leading-relaxed">{notif.message}</p>
+                          <p className="text-[#344A3D] text-[11px] leading-relaxed">{notif.message}</p>
 
-                          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[10px]">
+                          <div className="flex items-center justify-between pt-1.5 border-t border-[#D4DFCD] text-[10px]">
                             <button
                               onClick={() => {
                                 onSelectTab(notif.targetTab);
                                 setNotificationsOpen(false);
                               }}
-                              className="text-emerald-400 font-bold flex items-center gap-1 hover:underline"
+                              className="text-[#397B50] font-bold flex items-center gap-1 hover:underline cursor-pointer"
                             >
                               <span>Open Module</span>
                               <ArrowRight className="w-3 h-3" />
                             </button>
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2.5">
                               <button
                                 onClick={() => snoozeNotification(notif.id)}
-                                className="text-gray-400 hover:text-white transition"
+                                className="text-[#68766C] hover:text-[#244C38] font-semibold cursor-pointer"
                               >
                                 Snooze
                               </button>
                               <button
                                 onClick={() => completeNotification(notif.id)}
-                                className="text-emerald-400 font-bold hover:text-emerald-300 transition"
+                                className="text-[#244C38] font-bold hover:text-[#397B50] cursor-pointer"
                               >
                                 Mark Done
                               </button>
@@ -464,38 +294,40 @@ export default function Navbar({
               )}
             </div>
 
-            {/* Farmer Profile Pill */}
-            <div
-              onClick={() => onSelectTab('dashboard')}
-              className="flex items-center gap-2.5 p-1.5 pr-3 rounded-2xl bg-white/5 hover:bg-emerald-950/40 border border-white/10 hover:border-emerald-500/40 cursor-pointer transition group"
+            {/* Farmer Profile / Login Pill */}
+            <button
+              onClick={isLoggedIn ? () => onSelectTab('dashboard') : onOpenLoginModal}
+              className="flex items-center gap-2 p-1 pr-2.5 rounded-xl bg-[#E5EDE0]/80 hover:bg-[#E5EDE0] border border-[#C6D6BE] cursor-pointer transition"
+              title="Farmer Profile & Account"
             >
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-green-400 flex items-center justify-center text-black font-black text-xs shadow-md">
+              <div className="w-7 h-7 rounded-lg bg-[#244C38] flex items-center justify-center text-white font-black text-xs">
                 {profile.name.charAt(0)}
               </div>
               <div className="hidden sm:block text-left">
-                <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition line-clamp-1">
-                  {currentLang === 'ta' ? profile.tamilName || profile.name : profile.name}
+                <div className="text-xs font-bold text-[#244C38] line-clamp-1">
+                  {currentLang === 'ta' ? profile.tamilName?.split(' ')[0] || profile.name.split(' ')[0] : profile.name.split(' ')[0]}
                 </div>
-                <div className="text-[10px] text-emerald-400/80 font-medium">
-                  {profile.totalLandAreaAcres} Acres • {profile.totalFieldsCount} Fields
+                <div className="text-[9px] text-[#68766C] font-semibold">
+                  {profile.totalLandAreaAcres} Ac • {profile.totalFieldsCount} Fields
                 </div>
               </div>
-            </div>
+            </button>
 
-            {/* Mobile Menu Hamburger */}
+            {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-xl bg-white/5 text-gray-300 hover:text-white"
+              className="xl:hidden p-2 rounded-xl bg-[#F3F1E7] border border-[#D4DFCD] text-[#244C38] cursor-pointer"
+              aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#041008] border-b border-emerald-900/60 px-4 pt-3 pb-6 space-y-2 animate-fadeIn">
+        <div className="xl:hidden bg-white border-t border-[#D4DFCD] px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
           {navItems.map((item) => {
             const isActive = currentTab === item.id;
             return (
@@ -505,21 +337,25 @@ export default function Navbar({
                   onSelectTab(item.id);
                   setMobileMenuOpen(false);
                 }}
-                className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-bold transition flex items-center justify-between ${
+                className={`w-full text-left px-4 py-3 rounded-2xl text-xs font-bold transition flex items-center justify-between cursor-pointer ${
                   isActive
-                    ? 'bg-emerald-600 text-white font-black shadow-md'
-                    : 'text-gray-300 hover:bg-white/5'
+                    ? 'bg-[#244C38] text-white'
+                    : 'text-[#1A3325] hover:bg-[#E5EDE0]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   {item.moduleNum && (
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-mono text-[10px]">
+                    <span
+                      className={`w-5 h-5 rounded-full flex items-center justify-center font-mono text-[10px] ${
+                        isActive ? 'bg-[#D5A64A] text-[#1A3325]' : 'bg-[#E5EDE0] text-[#244C38]'
+                      }`}
+                    >
                       {item.moduleNum}
                     </span>
                   )}
                   <span>{item.label}</span>
                 </div>
-                <ArrowRight className="w-4 h-4 opacity-50" />
+                <ArrowRight className="w-4 h-4 opacity-60" />
               </button>
             );
           })}

@@ -9,18 +9,16 @@ export default {
     extend: {
       colors: {
         agri: {
-          darkest: '#051109',
-          dark: '#0a1d12',
-          forest: '#0f3822',
-          emerald: '#10b981',
-          lime: '#84cc16',
-          leaf: '#22c55e',
-          light: '#ecfdf5',
-          gold: '#eab308',
-          earth: '#854d0e',
-          clay: '#9a3412',
-          sand: '#fef3c7',
-          surface: 'rgba(15, 38, 25, 0.75)',
+          forest: '#244C38',
+          primary: '#397B50',
+          sage: '#8EAD83',
+          light: '#E5EDE0',
+          ivory: '#F3F1E7',
+          white: '#FFFFFF',
+          gold: '#D5A64A',
+          earth: '#8A6748',
+          muted: '#68766C',
+          ink: '#1A3325',
         }
       },
       fontFamily: {
@@ -28,8 +26,8 @@ export default {
         tamil: ['Noto Sans Tamil', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow': '0 0 25px rgba(16, 185, 129, 0.25)',
-        'glow-lg': '0 0 45px rgba(16, 185, 129, 0.35)',
+        'card': '0 4px 20px -2px rgba(36, 76, 56, 0.07)',
+        'card-hover': '0 12px 28px -4px rgba(36, 76, 56, 0.12)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -38,7 +36,7 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '50%': { transform: 'translateY(-6px)' },
         }
       }
     },

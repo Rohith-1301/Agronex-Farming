@@ -104,9 +104,9 @@ export default function CropTimelineVisual({
   const fallbackImg = getFieldCropImage(cropKey);
 
   return (
-    <div className="rounded-3xl overflow-hidden border border-emerald-500/40 shadow-2xl bg-[#04140a]">
+    <div className="rounded-3xl overflow-hidden border border-[#8EAD83] shadow-2xl bg-white">
       {/* 1. TOP BANNER HEADER */}
-      <div className="bg-gradient-to-r from-[#062413] via-[#0a361d] to-[#062413] px-5 py-4 border-b border-emerald-500/30 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#062413] via-[#0a361d] to-[#062413] px-5 py-4 border-b border-[#C6D6BE] flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-2xl overflow-hidden border border-emerald-400/50 shadow-md shrink-0">
             <img
@@ -116,10 +116,10 @@ export default function CropTimelineVisual({
             />
           </div>
           <div>
-            <span className="text-[11px] font-black text-emerald-300 uppercase tracking-widest block">
+            <span className="text-[11px] font-black text-[#244C38] uppercase tracking-widest block">
               AGRONEX • {cropKey} Lifecycle
             </span>
-            <span className="text-xs text-gray-300">
+            <span className="text-xs text-[#344A3D]">
               Verified Field Phenological Progression
             </span>
           </div>
@@ -138,10 +138,10 @@ export default function CropTimelineVisual({
         </div>
 
         {/* Right Total Duration Box */}
-        <div className="flex items-center gap-2.5 bg-black/40 border border-emerald-500/30 px-4 py-2 rounded-2xl">
-          <Calendar className="w-5 h-5 text-emerald-400 shrink-0" />
+        <div className="flex items-center gap-2.5 bg-[#F3F1E7] border border-[#C6D6BE] px-4 py-2 rounded-2xl">
+          <Calendar className="w-5 h-5 text-[#397B50] shrink-0" />
           <div>
-            <span className="text-[10px] text-gray-400 uppercase font-bold block">Total Duration</span>
+            <span className="text-[10px] text-[#68766C] uppercase font-bold block">Total Duration</span>
             <span className="text-sm font-black text-white">{meta.duration}</span>
           </div>
         </div>
@@ -237,7 +237,7 @@ export default function CropTimelineVisual({
       </div>
 
       {/* 3. REALISTIC PHOTO STAGE CARDS STRIP */}
-      <div className="p-4 sm:p-5 bg-[#04140a] overflow-x-auto">
+      <div className="p-4 sm:p-5 bg-white overflow-x-auto">
         <div
           className="min-w-[820px] grid gap-3"
           style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }}
@@ -254,7 +254,7 @@ export default function CropTimelineVisual({
                 className={`rounded-2xl overflow-hidden border transition-all cursor-pointer flex flex-col justify-between ${
                   isActive
                     ? 'border-emerald-400 ring-2 ring-emerald-400/50 bg-[#f0fdf4] -translate-y-1 shadow-xl'
-                    : 'border-emerald-900/60 bg-white/95 hover:border-emerald-400/60'
+                    : 'border-[#D4DFCD] bg-white/95 hover:border-emerald-400/60'
                 }`}
               >
                 {/* Green Stage Title Header */}
@@ -274,7 +274,7 @@ export default function CropTimelineVisual({
                       (e.target as HTMLImageElement).src = fallbackImg;
                     }}
                   />
-                  <span className="absolute bottom-1.5 right-1.5 text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-black/75 text-emerald-300 backdrop-blur-xs">
+                  <span className="absolute bottom-1.5 right-1.5 text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-black/75 text-[#244C38] backdrop-blur-xs">
                     {cropKey}
                   </span>
                 </div>
@@ -302,14 +302,14 @@ export default function CropTimelineVisual({
       </div>
 
       {/* 4. BOTTOM AGRONOMIC SUMMARY BAR */}
-      <div className="bg-[#030f07] border-t border-emerald-900/70 px-5 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div className="bg-[#244C38] border-t border-[#D4DFCD] px-5 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full lg:w-auto flex-1 text-xs">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
               <Droplets className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 block">Water Requirement</span>
+              <span className="text-[10px] text-[#68766C] block">Water Requirement</span>
               <strong className="text-white">{meta.waterReq}</strong>
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function CropTimelineVisual({
               <Package className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 block">Fertilizer (NPK)</span>
+              <span className="text-[10px] text-[#68766C] block">Fertilizer (NPK)</span>
               <strong className="text-white">{meta.npk}</strong>
             </div>
           </div>
@@ -329,17 +329,17 @@ export default function CropTimelineVisual({
               <Sun className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 block">Suitable Climate</span>
+              <span className="text-[10px] text-[#68766C] block">Suitable Climate</span>
               <strong className="text-white">{meta.climate}</strong>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#397B50] flex items-center justify-center shrink-0">
               <Layers className="w-4 h-4" />
             </div>
             <div>
-              <span className="text-[10px] text-gray-400 block">Soil Type</span>
+              <span className="text-[10px] text-[#68766C] block">Soil Type</span>
               <strong className="text-white">{meta.soilType}</strong>
             </div>
           </div>

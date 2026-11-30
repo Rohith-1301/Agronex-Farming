@@ -172,33 +172,33 @@ export default function CropSelectionPage() {
       )}
 
       {/* 1. Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-900/60 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wide uppercase mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-[#C6D6BE] text-[#397B50] text-xs font-bold tracking-wide uppercase mb-2">
             <span className="w-4 h-4 rounded-full bg-emerald-500 text-black flex items-center justify-center font-mono text-[10px]">
               2
             </span>
             <span>Module 2 • AI Precision Crop Selection & Growth Timeline</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
             Crop Selection & Phenological Timeline
           </h1>
-          <p className="text-sm text-emerald-300/80 mt-1 max-w-2xl">
+          <p className="text-sm text-[#397B50] mt-1 max-w-2xl">
             Intelligent field-specific crop matching, rotation optimization, and authentic stage-by-stage growth telemetry tailored for Indian farmland.
           </p>
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center gap-2 bg-[#05160c] p-1.5 rounded-2xl border border-emerald-900/80 self-start md:self-auto">
+        <div className="flex items-center gap-2 bg-[#05160c] p-1.5 rounded-2xl border border-[#D4DFCD] self-start md:self-auto">
           <button
             onClick={() => setActiveView('recommendations')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               activeView === 'recommendations'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-gray-300 hover:text-white hover:bg-white/5'
+                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-emerald-300" />
+            <Sparkles className="w-4 h-4 text-[#244C38]" />
             <span>AI Recommendations</span>
           </button>
 
@@ -207,10 +207,10 @@ export default function CropSelectionPage() {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               activeView === 'timeline'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-gray-300 hover:text-white hover:bg-white/5'
+                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
             }`}
           >
-            <Clock className="w-4 h-4 text-emerald-300" />
+            <Clock className="w-4 h-4 text-[#244C38]" />
             <span>Growth Timeline</span>
           </button>
 
@@ -219,10 +219,10 @@ export default function CropSelectionPage() {
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition ${
               activeView === 'crop-dossier'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-900/50'
-                : 'text-gray-300 hover:text-white hover:bg-white/5'
+                : 'text-[#344A3D] hover:text-white hover:bg-[#F3F1E7]'
             }`}
           >
-            <FileText className="w-4 h-4 text-emerald-300" />
+            <FileText className="w-4 h-4 text-[#244C38]" />
             <span>Crop Dossier</span>
           </button>
         </div>
@@ -230,13 +230,13 @@ export default function CropSelectionPage() {
 
       {/* 2. Interactive Field Selector Bar (Shows all 4 fields with exact crop and soil) */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs font-bold text-gray-300">
-          <span className="flex items-center gap-2 text-emerald-400 uppercase tracking-wider font-mono">
+        <div className="flex items-center justify-between text-xs font-bold text-[#344A3D]">
+          <span className="flex items-center gap-2 text-[#397B50] uppercase tracking-wider font-mono">
             <Layers className="w-4 h-4" />
             Select Field to Analyze & Allocate:
           </span>
-          <span className="text-gray-400">
-            Selected: <strong className="text-white">{currentField.name}</strong> ({currentField.areaAcres} Acres • {currentField.soilType})
+          <span className="text-[#68766C]">
+            Selected: <strong className="text-[#244C38]">{currentField.name}</strong> ({currentField.areaAcres} Acres • {currentField.soilType})
           </span>
         </div>
 
@@ -250,16 +250,16 @@ export default function CropSelectionPage() {
                 className={`cursor-pointer rounded-2xl p-4 transition-all duration-300 border flex flex-col justify-between ${
                   isSelected
                     ? 'bg-[#062010] border-emerald-400 ring-2 ring-emerald-500/30 shadow-xl shadow-emerald-950/60 scale-[1.02]'
-                    : 'bg-[#04140a] border-emerald-900/60 hover:border-emerald-600/60 hover:bg-[#05180d]'
+                    : 'bg-white border-[#D4DFCD] hover:border-emerald-600/60 hover:bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase font-mono tracking-wider">
+                    <span className="text-[10px] font-bold text-[#397B50] uppercase font-mono tracking-wider">
                       Field #{f.fieldNumber}
                     </span>
-                    <h3 className="text-sm font-bold text-white line-clamp-1">{f.name}</h3>
-                    <p className="text-[11px] text-gray-400">{f.areaAcres} Acres • {f.soilType}</p>
+                    <h3 className="text-sm font-bold text-[#244C38] line-clamp-1">{f.name}</h3>
+                    <p className="text-[11px] text-[#68766C]">{f.areaAcres} Acres • {f.soilType}</p>
                   </div>
 
                   {isSelected ? (
@@ -267,16 +267,16 @@ export default function CropSelectionPage() {
                       ✓
                     </div>
                   ) : (
-                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-gray-400">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[#F3F1E7] text-[#68766C]">
                       Select
                     </span>
                   )}
                 </div>
 
                 {/* Standing Crop Thumbnail */}
-                <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between">
+                <div className="mt-3 pt-3 border-t border-[#D4DFCD] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg overflow-hidden border border-emerald-500/30">
+                    <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#C6D6BE]">
                       <img
                         src={getFieldCropImage(f.currentCrop)}
                         alt={f.currentCrop}
@@ -284,14 +284,14 @@ export default function CropSelectionPage() {
                       />
                     </div>
                     <div>
-                      <span className="text-[9px] text-gray-400 block uppercase font-mono">Current Crop</span>
-                      <strong className="text-xs text-emerald-300 font-bold">{f.currentCrop}</strong>
+                      <span className="text-[9px] text-[#68766C] block uppercase font-mono">Current Crop</span>
+                      <strong className="text-xs text-[#244C38] font-bold">{f.currentCrop}</strong>
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[9px] text-gray-400 block uppercase font-mono">pH / NPK</span>
-                    <span className="text-[11px] font-mono text-gray-200">pH {f.soilPh}</span>
+                    <span className="text-[9px] text-[#68766C] block uppercase font-mono">pH / NPK</span>
+                    <span className="text-[11px] font-mono text-[#1A3325]">pH {f.soilPh}</span>
                   </div>
                 </div>
               </div>
@@ -305,23 +305,23 @@ export default function CropSelectionPage() {
           ========================================================================= */}
       {activeView === 'recommendations' && (
         <div className="space-y-6">
-          <div className="bg-[#05180d] border border-emerald-800/60 rounded-3xl p-6 sm:p-7 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-900/60 pb-5">
+          <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 sm:p-7 shadow-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-5">
               <div>
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#397B50] uppercase tracking-widest font-mono">
                   Tailored For {currentField.name}
                 </span>
-                <h2 className="text-2xl font-black text-white mt-0.5 flex items-center gap-2">
+                <h2 className="text-2xl font-black text-[#244C38] mt-0.5 flex items-center gap-2">
                   <span>AI Field-Specific Crop Recommendations</span>
-                  <Sparkles className="w-5 h-5 text-emerald-400" />
+                  <Sparkles className="w-5 h-5 text-[#397B50]" />
                 </h2>
-                <p className="text-xs text-emerald-300/80 mt-1">
+                <p className="text-xs text-[#397B50] mt-1">
                   Scored specifically for <strong>{currentField.soilType}</strong> (pH {currentField.soilPh}), {currentField.irrigationType}, and rotational succession after {currentField.previousCrop}.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">
+                <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-[#C6D6BE] text-[#244C38] font-bold">
                   {recommendedCrops.length} Crops Evaluated
                 </span>
               </div>
@@ -334,11 +334,11 @@ export default function CropSelectionPage() {
                 return (
                   <div
                     key={crop.id}
-                    className="bg-[#030e07] border border-emerald-900/70 hover:border-emerald-500/60 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group"
+                    className="bg-[#F3F1E7] border border-[#D4DFCD] hover:border-emerald-500/60 rounded-3xl overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group"
                   >
                     <div>
                       {/* Crop Image Header */}
-                      <div className="relative h-44 w-full overflow-hidden bg-[#020a05]">
+                      <div className="relative h-44 w-full overflow-hidden bg-[#E5EDE0]">
                         <img
                           src={crop.imageUrl || getFieldCropImage(crop.name)}
                           alt={crop.name}
@@ -374,7 +374,7 @@ export default function CropSelectionPage() {
                           <h3 className="text-xl font-black text-white leading-tight drop-shadow-md">
                             {crop.name}
                           </h3>
-                          <p className="text-[11px] text-emerald-300 font-medium">
+                          <p className="text-[11px] text-[#244C38] font-medium">
                             {crop.tamilName || crop.variety}
                           </p>
                         </div>
@@ -383,39 +383,39 @@ export default function CropSelectionPage() {
                       {/* Content Body */}
                       <div className="p-5 space-y-4">
                         {/* Key Economic & Duration Highlights */}
-                        <div className="grid grid-cols-2 gap-2 bg-white/5 rounded-2xl p-3 border border-white/5 text-xs">
+                        <div className="grid grid-cols-2 gap-2 bg-[#F3F1E7] rounded-2xl p-3 border border-[#D4DFCD] text-xs">
                           <div>
-                            <span className="text-[10px] text-gray-400 block font-mono uppercase">Est. Net Profit</span>
-                            <span className="text-sm font-black text-emerald-400">
+                            <span className="text-[10px] text-[#68766C] block font-mono uppercase">Est. Net Profit</span>
+                            <span className="text-sm font-black text-[#397B50]">
                               ₹ {crop.estimatedNetProfitPerAcre.toLocaleString('en-IN')}
                             </span>
-                            <span className="text-[9px] text-gray-400 block">per acre / season</span>
+                            <span className="text-[9px] text-[#68766C] block">per acre / season</span>
                           </div>
 
                           <div>
-                            <span className="text-[10px] text-gray-400 block font-mono uppercase">Duration</span>
-                            <span className="text-sm font-black text-white">
-                              {crop.cropDurationDays} <span className="text-xs font-normal text-gray-400">Days</span>
+                            <span className="text-[10px] text-[#68766C] block font-mono uppercase">Duration</span>
+                            <span className="text-sm font-black text-[#244C38]">
+                              {crop.cropDurationDays} <span className="text-xs font-normal text-[#68766C]">Days</span>
                             </span>
-                            <span className="text-[9px] text-emerald-300 block">{crop.bestSeason.split(' ')[0]}</span>
+                            <span className="text-[9px] text-[#244C38] block">{crop.bestSeason.split(' ')[0]}</span>
                           </div>
                         </div>
 
                         {/* Why this matches this field */}
                         <div className="space-y-1">
-                          <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider font-mono flex items-center gap-1">
-                            <Info className="w-3 h-3 text-emerald-400" />
+                          <span className="text-[10px] font-bold text-[#397B50] uppercase tracking-wider font-mono flex items-center gap-1">
+                            <Info className="w-3 h-3 text-[#397B50]" />
                             Why AI Recommends for {currentField.name}:
                           </span>
-                          <p className="text-xs text-gray-300 leading-relaxed bg-[#05160d] p-3 rounded-xl border border-emerald-950">
+                          <p className="text-xs text-[#344A3D] leading-relaxed bg-[#05160d] p-3 rounded-xl border border-emerald-950">
                             {crop.suitabilityReason}
                           </p>
                         </div>
 
                         {/* Expected Yield */}
-                        <div className="flex items-center justify-between text-xs py-1 border-t border-white/5">
-                          <span className="text-gray-400">Expected Yield:</span>
-                          <strong className="text-white text-right">{crop.expectedYieldRange}</strong>
+                        <div className="flex items-center justify-between text-xs py-1 border-t border-[#D4DFCD]">
+                          <span className="text-[#68766C]">Expected Yield:</span>
+                          <strong className="text-[#244C38] text-right">{crop.expectedYieldRange}</strong>
                         </div>
                       </div>
                     </div>
@@ -424,9 +424,9 @@ export default function CropSelectionPage() {
                     <div className="p-5 pt-0 grid grid-cols-2 gap-2">
                       <button
                         onClick={() => handleOpenTimelineForCrop(crop)}
-                        className="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition flex items-center justify-center gap-1 border border-white/10"
+                        className="py-2.5 px-3 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0]/70 text-[#244C38] text-xs font-bold transition flex items-center justify-center gap-1 border border-[#D4DFCD]"
                       >
-                        <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                        <Clock className="w-3.5 h-3.5 text-[#397B50]" />
                         <span>Timeline</span>
                       </button>
 
@@ -451,27 +451,27 @@ export default function CropSelectionPage() {
           ========================================================================= */}
       {activeView === 'timeline' && (
         <div className="space-y-6">
-          <div className="bg-[#05180d] border border-emerald-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8">
+          <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8">
             {/* Timeline Header & Crop Switcher */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-emerald-900/60 pb-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 border-b border-[#D4DFCD] pb-6">
               <div>
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#397B50] uppercase tracking-widest font-mono">
                   Stage-by-Stage Phenological Telemetry
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-3">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#244C38] mt-1 flex items-center gap-3">
                   <span>Growth Timeline: {selectedTimelineCropName}</span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-[#244C38] font-bold border border-[#C6D6BE]">
                     {maxDays} Day Life Cycle
                   </span>
                 </h2>
-                <p className="text-xs text-emerald-300/80 mt-1">
+                <p className="text-xs text-[#397B50] mt-1">
                   Phenological stages with authentic field photography, irrigation scheduling, nutrient doses, and pest management.
                 </p>
               </div>
 
               {/* Crop Selector for Timeline */}
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs text-gray-400 font-bold mr-1">Switch Crop:</span>
+                <span className="text-xs text-[#68766C] font-bold mr-1">Switch Crop:</span>
                 {availableTimelineCrops.map((cropKey) => (
                   <button
                     key={cropKey}
@@ -483,7 +483,7 @@ export default function CropSelectionPage() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                       currentTimelineKey.toLowerCase() === cropKey.toLowerCase()
                         ? 'bg-emerald-600 text-white shadow-md'
-                        : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/5'
+                        : 'bg-[#F3F1E7] hover:bg-[#E5EDE0]/70 text-[#344A3D] border border-[#D4DFCD]'
                     }`}
                   >
                     <Sprout className="w-3.5 h-3.5" />
@@ -505,25 +505,25 @@ export default function CropSelectionPage() {
             />
 
             {/* Interactive Timeline Range Slider */}
-            <div className="bg-[#030e07] p-5 sm:p-6 rounded-2xl border border-emerald-900/60 space-y-4">
+            <div className="bg-[#F3F1E7] p-5 sm:p-6 rounded-2xl border border-[#D4DFCD] space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
+                  <span className="text-[10px] font-bold text-[#68766C] uppercase tracking-wider block font-mono">
                     Current Growth Position
                   </span>
-                  <span className="text-3xl font-black text-emerald-400">Day {currentDaySlider}</span>
-                  <span className="text-xs text-gray-400 ml-2">DAS (Days After Sowing)</span>
+                  <span className="text-3xl font-black text-[#397B50]">Day {currentDaySlider}</span>
+                  <span className="text-xs text-[#68766C] ml-2">DAS (Days After Sowing)</span>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block font-mono">
+                  <span className="text-[10px] font-bold text-[#68766C] uppercase tracking-wider block font-mono">
                     Active Growth Stage
                   </span>
-                  <span className="text-base font-bold text-white flex items-center gap-1.5 justify-end">
+                  <span className="text-base font-bold text-[#244C38] flex items-center gap-1.5 justify-end">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
                     {activeStage.stageName}
                   </span>
-                  <span className="text-xs text-emerald-300">{activeStage.dayRange}</span>
+                  <span className="text-xs text-[#244C38]">{activeStage.dayRange}</span>
                 </div>
               </div>
 
@@ -540,9 +540,9 @@ export default function CropSelectionPage() {
                   }}
                   className="w-full h-3 bg-emerald-950 rounded-lg appearance-none cursor-pointer accent-emerald-500"
                 />
-                <div className="flex items-center justify-between text-[11px] text-gray-400 font-mono">
+                <div className="flex items-center justify-between text-[11px] text-[#68766C] font-mono">
                   <span>Day 1 (Sowing)</span>
-                  <span className="text-emerald-400 font-bold">Slide to simulate crop growth</span>
+                  <span className="text-[#397B50] font-bold">Slide to simulate crop growth</span>
                   <span>Day {maxDays} (Harvest)</span>
                 </div>
               </div>
@@ -561,7 +561,7 @@ export default function CropSelectionPage() {
                       className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition flex flex-col items-start whitespace-nowrap min-w-[150px] border ${
                         isActive
                           ? 'bg-emerald-600 text-white border-emerald-400 shadow-lg shadow-emerald-950/60'
-                          : 'bg-[#05150b] text-gray-300 border-emerald-900/60 hover:border-emerald-600/50 hover:bg-[#071f11]'
+                          : 'bg-[#F3F1E7] text-[#344A3D] border-[#D4DFCD] hover:border-emerald-600/50 hover:bg-[#E5EDE0]'
                       }`}
                     >
                       <span className="text-[10px] font-mono opacity-80 uppercase tracking-wider">
@@ -575,10 +575,10 @@ export default function CropSelectionPage() {
             </div>
 
             {/* Stage Dossier Card with AUTHENTIC Crop Image */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#030e07] border border-emerald-800/60 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#F3F1E7] border border-[#C6D6BE] rounded-3xl p-6 sm:p-8 shadow-xl">
               {/* Left Column: Authentic Crop Photo for this stage */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden border border-emerald-500/40 shadow-xl group bg-[#020a05]">
+                <div className="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden border border-[#8EAD83] shadow-xl group bg-[#E5EDE0]">
                   <img
                     src={activeStage.imageUrl || getFieldCropImage(selectedTimelineCropName)}
                     alt={activeStage.stageName}
@@ -597,7 +597,7 @@ export default function CropSelectionPage() {
                   </div>
 
                   <div className="absolute bottom-3 left-3 right-3">
-                    <span className="text-[11px] font-mono text-emerald-300 bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm">
+                    <span className="text-[11px] font-mono text-[#244C38] bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm">
                       {activeStage.dayRange}
                     </span>
                     <h3 className="text-xl font-black text-white mt-1 drop-shadow-md">
@@ -607,16 +607,16 @@ export default function CropSelectionPage() {
                 </div>
 
                 {/* Quick Stage Status */}
-                <div className="bg-[#05150c] p-4 rounded-2xl border border-emerald-900/60 space-y-2">
+                <div className="bg-white p-4 rounded-2xl border border-[#D4DFCD] space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-gray-400">Phenological Stage:</span>
-                    <span className="text-emerald-300">Stage {activeStage.stageNumber}</span>
+                    <span className="text-[#68766C]">Phenological Stage:</span>
+                    <span className="text-[#244C38]">Stage {activeStage.stageNumber}</span>
                   </div>
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-gray-400">Simulated Day:</span>
-                    <span className="text-white font-mono">Day {currentDaySlider} of {maxDays}</span>
+                    <span className="text-[#68766C]">Simulated Day:</span>
+                    <span className="text-[#244C38] font-mono">Day {currentDaySlider} of {maxDays}</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden mt-1">
+                  <div className="w-full h-2 rounded-full bg-[#E5EDE0]/70 overflow-hidden mt-1">
                     <div
                       className="h-full bg-emerald-500 rounded-full transition-all duration-300"
                       style={{ width: `${Math.min(100, Math.round((currentDaySlider / maxDays) * 100))}%` }}
@@ -628,11 +628,11 @@ export default function CropSelectionPage() {
               {/* Right Column: Agronomic Action Plan */}
               <div className="lg:col-span-7 space-y-6">
                 <div>
-                  <h4 className="text-lg font-bold text-white flex items-center gap-2">
-                    <Sprout className="w-5 h-5 text-emerald-400" />
+                  <h4 className="text-lg font-bold text-[#244C38] flex items-center gap-2">
+                    <Sprout className="w-5 h-5 text-[#397B50]" />
                     <span>Biological Growth Description</span>
                   </h4>
-                  <p className="text-sm text-gray-300 mt-1 leading-relaxed bg-[#05160d] p-4 rounded-2xl border border-emerald-950">
+                  <p className="text-sm text-[#344A3D] mt-1 leading-relaxed bg-[#05160d] p-4 rounded-2xl border border-emerald-950">
                     {activeStage.description}
                   </p>
                 </div>
@@ -657,7 +657,7 @@ export default function CropSelectionPage() {
                         + Set Reminder
                       </button>
                     </div>
-                    <p className="text-xs text-gray-200 leading-relaxed">
+                    <p className="text-xs text-[#1A3325] leading-relaxed">
                       {activeStage.waterRequirements}
                     </p>
                   </div>
@@ -665,7 +665,7 @@ export default function CropSelectionPage() {
                   {/* Nutrient Dosage */}
                   <div className="bg-[#05160c] border border-emerald-900/40 p-4 rounded-2xl space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider font-mono">
+                      <div className="flex items-center gap-2 text-[#397B50] font-bold text-xs uppercase tracking-wider font-mono">
                         <Sprout className="w-4 h-4" />
                         <span>Nutrient & Fertilizer</span>
                       </div>
@@ -675,12 +675,12 @@ export default function CropSelectionPage() {
                           `${selectedTimelineCropName} Top-Dress (Day ${currentDaySlider})`,
                           activeStage.nutrientRequirements
                         )}
-                        className="text-[10px] font-bold text-emerald-300 hover:text-white bg-emerald-950/60 hover:bg-emerald-900 px-2 py-0.5 rounded border border-emerald-800/50 transition"
+                        className="text-[10px] font-bold text-[#244C38] hover:text-white bg-emerald-950/60 hover:bg-emerald-900 px-2 py-0.5 rounded border border-[#C6D6BE]/50 transition"
                       >
                         + Set Reminder
                       </button>
                     </div>
-                    <p className="text-xs text-gray-200 leading-relaxed">
+                    <p className="text-xs text-[#1A3325] leading-relaxed">
                       {activeStage.nutrientRequirements}
                     </p>
                   </div>
@@ -688,17 +688,17 @@ export default function CropSelectionPage() {
 
                 {/* Key Farming Activities */}
                 <div className="space-y-2">
-                  <h5 className="text-xs font-bold text-gray-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <h5 className="text-xs font-bold text-[#344A3D] uppercase tracking-wider font-mono flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#397B50]" />
                     <span>Essential Agronomic Actions for this Stage</span>
                   </h5>
                   <div className="space-y-1.5">
                     {activeStage.keyFarmingActivities.map((act, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 text-xs text-gray-300 bg-white/5 p-2.5 rounded-xl border border-white/5"
+                        className="flex items-start gap-2.5 text-xs text-[#344A3D] bg-[#F3F1E7] p-2.5 rounded-xl border border-[#D4DFCD]"
                       >
-                        <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-[#244C38] flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                           {i + 1}
                         </span>
                         <span>{act}</span>
@@ -735,16 +735,16 @@ export default function CropSelectionPage() {
           ========================================================================= */}
       {activeView === 'crop-dossier' && (
         <div className="space-y-6">
-          <div className="bg-[#05180d] border border-emerald-800/60 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-900/60 pb-6">
+          <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-6">
               <div>
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#397B50] uppercase tracking-widest font-mono">
                   Full Agronomic Encyclopedia
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white mt-1">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#244C38] mt-1">
                   {activeCropDossier.name}
                 </h2>
-                <p className="text-xs text-emerald-300/80 mt-1">
+                <p className="text-xs text-[#397B50] mt-1">
                   Scientific Name: <em>{activeCropDossier.scientificName}</em> • Variety: {activeCropDossier.variety}
                 </p>
               </div>
@@ -758,7 +758,7 @@ export default function CropSelectionPage() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                       activeCropDossier.id === c.id
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-white/5 hover:bg-white/10 text-gray-300'
+                        : 'bg-[#F3F1E7] hover:bg-[#E5EDE0]/70 text-[#344A3D]'
                     }`}
                   >
                     {c.name.split(' ')[0]}
@@ -768,7 +768,7 @@ export default function CropSelectionPage() {
             </div>
 
             {/* Dossier Banner Photo */}
-            <div className="relative h-60 w-full rounded-2xl overflow-hidden border border-emerald-500/30">
+            <div className="relative h-60 w-full rounded-2xl overflow-hidden border border-[#C6D6BE]">
               <img
                 src={activeCropDossier.imageUrl || getFieldCropImage(activeCropDossier.name)}
                 alt={activeCropDossier.name}
@@ -776,56 +776,56 @@ export default function CropSelectionPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
               <div className="absolute bottom-4 left-6">
-                <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest font-mono">
+                <span className="text-xs font-bold text-[#397B50] uppercase tracking-widest font-mono">
                   Market Economic Profile
                 </span>
-                <h3 className="text-2xl font-black text-white">
+                <h3 className="text-2xl font-black text-[#244C38]">
                   ₹ {activeCropDossier.estimatedNetProfitPerAcre.toLocaleString('en-IN')}{' '}
-                  <span className="text-sm font-normal text-gray-300">Net Profit / Acre</span>
+                  <span className="text-sm font-normal text-[#344A3D]">Net Profit / Acre</span>
                 </h3>
               </div>
             </div>
 
             {/* Detailed Parameters Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Suitable Soil</span>
-                <strong className="text-white text-sm">{activeCropDossier.suitableSoil}</strong>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Suitable Soil</span>
+                <strong className="text-[#244C38] text-sm">{activeCropDossier.suitableSoil}</strong>
               </div>
 
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Water Requirement</span>
-                <strong className="text-white text-sm">{activeCropDossier.waterRequirementsMm}</strong>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Water Requirement</span>
+                <strong className="text-[#244C38] text-sm">{activeCropDossier.waterRequirementsMm}</strong>
               </div>
 
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Crop Duration & Season</span>
-                <strong className="text-white text-sm">{activeCropDossier.cropDurationDays} Days</strong>
-                <span className="text-emerald-300 block">{activeCropDossier.bestSeason}</span>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Crop Duration & Season</span>
+                <strong className="text-[#244C38] text-sm">{activeCropDossier.cropDurationDays} Days</strong>
+                <span className="text-[#244C38] block">{activeCropDossier.bestSeason}</span>
               </div>
 
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Seed Rate & Spacing</span>
-                <strong className="text-white text-sm">{activeCropDossier.seedRequirementsKgPerAcre}</strong>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Seed Rate & Spacing</span>
+                <strong className="text-[#244C38] text-sm">{activeCropDossier.seedRequirementsKgPerAcre}</strong>
               </div>
 
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Fertilizer Recommendation</span>
-                <strong className="text-emerald-300 text-xs">{activeCropDossier.fertilizerRequirements}</strong>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Fertilizer Recommendation</span>
+                <strong className="text-[#244C38] text-xs">{activeCropDossier.fertilizerRequirements}</strong>
               </div>
 
-              <div className="bg-[#030e07] p-4 rounded-2xl border border-emerald-900/60 space-y-1">
-                <span className="text-gray-400 block uppercase font-mono text-[10px]">Harvesting Indicator</span>
-                <strong className="text-white text-xs">{activeCropDossier.harvestingInfo}</strong>
+              <div className="bg-[#F3F1E7] p-4 rounded-2xl border border-[#D4DFCD] space-y-1">
+                <span className="text-[#68766C] block uppercase font-mono text-[10px]">Harvesting Indicator</span>
+                <strong className="text-[#244C38] text-xs">{activeCropDossier.harvestingInfo}</strong>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-emerald-900/60">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#D4DFCD]">
               <button
                 onClick={() => handleOpenTimelineForCrop(activeCropDossier)}
-                className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-bold border border-white/10 flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0]/70 text-[#244C38] text-xs font-bold border border-[#D4DFCD] flex items-center gap-2"
               >
-                <Clock className="w-4 h-4 text-emerald-400" />
+                <Clock className="w-4 h-4 text-[#397B50]" />
                 <span>Open Growth Timeline</span>
               </button>
               <button

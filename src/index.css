@@ -4,29 +4,48 @@
 
 @layer base {
   body {
-    background-color: #051109;
-    color: #f3f4f6;
+    background-color: #F3F1E7;
+    color: #1A3325;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Custom Scrollbar for smooth dark agricultural aesthetic */
+@layer components {
+  .agri-card {
+    @apply bg-white border border-[#D4DFCD] rounded-3xl shadow-card;
+  }
+  .agri-card-sage {
+    @apply bg-[#E5EDE0]/75 border border-[#C6D6BE] rounded-3xl;
+  }
+  .agri-btn-primary {
+    @apply bg-[#244C38] hover:bg-[#397B50] text-white font-bold rounded-xl shadow-sm transition;
+  }
+  .agri-btn-secondary {
+    @apply bg-[#E5EDE0] hover:bg-[#d7e5cf] text-[#244C38] font-bold rounded-xl border border-[#C6D6BE] transition;
+  }
+  .agri-input {
+    @apply bg-white border border-[#C6D6BE] rounded-xl text-[#1A3325] placeholder-[#68766C] focus:outline-none focus:ring-2 focus:ring-[#397B50] focus:border-transparent;
+  }
+}
+
+/* Smooth Warm Ivory & Sage Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #051109;
+  background: #F3F1E7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0e3b22;
+  background: #8EAD83;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #397B50;
 }
 
 /* Canvas Container */

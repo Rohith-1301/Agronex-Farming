@@ -43,11 +43,7 @@ export default function App() {
 
   return (
     <FarmerProvider>
-      <div
-        className={`min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white font-sans ${
-          currentTab === 'home' ? 'bg-[#e8f8ee] text-gray-900' : 'bg-[#041008] text-gray-100'
-        }`}
-      >
+      <div className="min-h-screen flex flex-col justify-between bg-[#F3F1E7] text-[#1A3325] selection:bg-[#397B50] selection:text-white font-sans">
         {/* Top Sticky Navigation Bar */}
         <Navbar
           currentTab={currentTab}

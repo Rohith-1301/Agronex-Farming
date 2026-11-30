@@ -364,16 +364,16 @@ export default function IntercropSimulatorPage() {
   }, [mainProfile, activeIntercrop, activeScenario, scenario, acres, stressIntensity]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#04180c] via-[#051d0e] to-[#031008] text-gray-100 pb-20">
+    <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* 1. HEADER */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-emerald-500/25 pb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[#244C38] text-xs font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI Intercropping & What-If Risk Simulator</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Long-Duration Intercropping & Risk Lab
             </h1>
             <p className="text-sm text-emerald-100/80 mt-1 max-w-2xl">
@@ -385,10 +385,10 @@ export default function IntercropSimulatorPage() {
         {/* 2. YOUR FARM FIELDS FILTER (Shows Long-Duration Eligible vs Short-Duration Monocrop) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-emerald-300 uppercase tracking-wider">
+            <span className="font-bold text-[#244C38] uppercase tracking-wider">
               Select From Your Farm Plots or Long-Duration Crops:
             </span>
-            <span className="text-gray-400">
+            <span className="text-[#68766C]">
               Only wide-spaced long-duration crops qualify for intercropping
             </span>
           </div>
@@ -404,11 +404,11 @@ export default function IntercropSimulatorPage() {
                   onClick={() => handleFieldClick(f.currentCrop, f.name, f.areaAcres)}
                   className={`p-3.5 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
                     isLongDuration
-                      ? 'bg-[#062413]/85 border-emerald-400/40 hover:border-emerald-300'
-                      : 'bg-black/40 border-white/10 opacity-75 hover:opacity-100'
+                      ? 'bg-white border-[#8EAD83] hover:border-emerald-300'
+                      : 'bg-[#F3F1E7] border-[#D4DFCD] opacity-75 hover:opacity-100'
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-white/10">
+                  <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#D4DFCD]">
                     <img
                       src={getFieldCropImage(f.currentCrop)}
                       alt={f.currentCrop}
@@ -417,19 +417,19 @@ export default function IntercropSimulatorPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-black text-white truncate">{f.name}</span>
+                      <span className="text-xs font-black text-[#244C38] truncate">{f.name}</span>
                       <span
                         className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase ${
                           isLongDuration
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-gray-700 text-gray-300'
+                            ? 'bg-emerald-500/20 text-[#244C38]'
+                            : 'bg-gray-700 text-[#344A3D]'
                         }`}
                       >
                         {isLongDuration ? 'Eligible' : 'Sole Crop'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-emerald-300 truncate">{f.currentCrop}</div>
-                    <div className="text-[10px] text-gray-400">{f.areaAcres} Acres</div>
+                    <div className="text-[11px] text-[#244C38] truncate">{f.currentCrop}</div>
+                    <div className="text-[10px] text-[#68766C]">{f.areaAcres} Acres</div>
                   </div>
                 </button>
               );
@@ -461,7 +461,7 @@ export default function IntercropSimulatorPage() {
               className={`px-4 py-2.5 rounded-2xl text-xs font-black transition flex items-center gap-2 cursor-pointer border ${
                 selectedCropKey === key
                   ? 'bg-emerald-600 text-white border-emerald-400 shadow-lg'
-                  : 'bg-[#062112]/80 text-gray-300 border-emerald-900/60 hover:border-emerald-500/40'
+                  : 'bg-white text-[#344A3D] border-[#D4DFCD] hover:border-[#8EAD83]'
               }`}
             >
               <Sprout className="w-4 h-4" />
@@ -478,12 +478,12 @@ export default function IntercropSimulatorPage() {
           {/* LEFT: Compatible Intercrops + Stress Scenario Controls */}
           <div className="lg:col-span-5 space-y-5">
             {/* Compatible Intercrops List */}
-            <div className="bg-[#062112]/85 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-6 space-y-4 shadow-2xl">
+            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 space-y-4 shadow-2xl">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
                   1. AI Compatible Intercrops for {selectedCropKey}
                 </h3>
-                <span className="text-[10px] text-gray-400">
+                <span className="text-[10px] text-[#68766C]">
                   {mainProfile.intercrops.length} Verified Matches
                 </span>
               </div>
@@ -498,19 +498,19 @@ export default function IntercropSimulatorPage() {
                       className={`w-full p-4 rounded-2xl border text-left transition space-y-2 cursor-pointer ${
                         isActive
                           ? 'bg-emerald-600/20 border-emerald-400 shadow-lg'
-                          : 'bg-black/30 border-white/10 hover:bg-white/5'
+                          : 'bg-[#F3F1E7] border-[#D4DFCD] hover:bg-[#F3F1E7]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-black text-white">{ic.name}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                        <span className="text-sm font-black text-[#244C38]">{ic.name}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#244C38] text-[10px] font-bold">
                           +{ic.durationDays} Days
                         </span>
                       </div>
                       <p className="text-[11px] text-emerald-200/90 leading-relaxed">
                         {ic.synergyBenefit}
                       </p>
-                      <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-white/10">
+                      <div className="flex items-center justify-between text-[10px] text-[#68766C] pt-1 border-t border-[#D4DFCD]">
                         <span>Spacing: {ic.spacingRule}</span>
                         <strong className="text-lime-400">
                           +₹{ic.bonusRevenuePerAcre.toLocaleString('en-IN')}/ac
@@ -523,8 +523,8 @@ export default function IntercropSimulatorPage() {
             </div>
 
             {/* What-If Stress Scenario Selector */}
-            <div className="bg-[#062112]/85 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-6 space-y-4 shadow-2xl">
-              <h3 className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-6 space-y-4 shadow-2xl">
+              <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
                 2. "What-If" Climate & Market Stress Scenario
               </h3>
 
@@ -538,22 +538,22 @@ export default function IntercropSimulatorPage() {
                       onClick={() => setScenario(sc.id)}
                       className={`p-3 rounded-2xl border text-left text-xs font-bold flex items-center gap-2 transition cursor-pointer ${
                         active
-                          ? 'bg-amber-500/20 border-amber-400 text-white'
-                          : 'bg-black/30 border-white/10 text-gray-300 hover:bg-white/5'
+                          ? 'bg-amber-500/20 border-amber-400 text-[#244C38]'
+                          : 'bg-[#F3F1E7] border-[#D4DFCD] text-[#344A3D] hover:bg-[#F3F1E7]'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-amber-300' : 'text-gray-400'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-amber-300' : 'text-[#68766C]'}`} />
                       <span>{sc.label}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-emerald-900/60 text-xs">
+              <div className="grid grid-cols-2 gap-4 pt-2 border-t border-[#D4DFCD] text-xs">
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-gray-300 font-bold">Plot Area</span>
-                    <span className="font-mono font-black text-emerald-300">{acres} Acres</span>
+                    <span className="text-[#344A3D] font-bold">Plot Area</span>
+                    <span className="font-mono font-black text-[#244C38]">{acres} Acres</span>
                   </div>
                   <input
                     type="range"
@@ -568,7 +568,7 @@ export default function IntercropSimulatorPage() {
 
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-gray-300 font-bold">Stress Severity</span>
+                    <span className="text-[#344A3D] font-bold">Stress Severity</span>
                     <span className="font-mono font-black text-amber-300">{stressIntensity}%</span>
                   </div>
                   <input
@@ -588,30 +588,30 @@ export default function IntercropSimulatorPage() {
           {/* RIGHT: Simulation Results & Monocrop vs Intercrop Financial Comparison */}
           <div className="lg:col-span-7 space-y-6">
             {/* Hero Outcome Banner */}
-            <div className="bg-gradient-to-br from-[#072b17] via-[#051d0f] to-[#031109] border border-emerald-400/40 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="bg-gradient-to-br from-[#072b17] via-[#051d0f] to-[#031109] border border-[#8EAD83] rounded-3xl p-6 sm:p-7 shadow-2xl space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4DFCD] pb-4">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#244C38]">
                     Simulation Result • {acres} Acres ({selectedCropKey} + {activeIntercrop.name})
                   </span>
                   <h2 className="text-2xl font-black text-white mt-0.5">
                     +₹{sim.extraProfitProtected.toLocaleString('en-IN')} Extra Profit Protected
                   </h2>
-                  <p className="text-xs text-gray-300 mt-1">{activeScenario.summary}</p>
+                  <p className="text-xs text-[#344A3D] mt-1">{activeScenario.summary}</p>
                 </div>
 
-                <div className="bg-black/40 border border-emerald-400/30 px-4 py-3 rounded-2xl text-center shrink-0">
-                  <span className="text-[10px] text-gray-400 uppercase font-bold block">
+                <div className="bg-[#F3F1E7] border border-emerald-400/30 px-4 py-3 rounded-2xl text-center shrink-0">
+                  <span className="text-[10px] text-[#68766C] uppercase font-bold block">
                     Resilience Score
                   </span>
-                  <span className="text-2xl font-black text-emerald-400">{sim.resilienceScore}%</span>
+                  <span className="text-2xl font-black text-[#397B50]">{sim.resilienceScore}%</span>
                 </div>
               </div>
 
               {/* Side-by-Side Comparison Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Monocrop Outcome */}
-                <div className="bg-black/40 border border-rose-500/30 rounded-2xl p-5 space-y-3">
+                <div className="bg-[#F3F1E7] border border-rose-500/30 rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black text-rose-300 uppercase">
                       Sole {selectedCropKey} (Monocrop)
@@ -624,13 +624,13 @@ export default function IntercropSimulatorPage() {
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-gray-400 block">Projected Net Profit</span>
-                    <span className="text-2xl font-black text-white">
+                    <span className="text-[10px] text-[#68766C] block">Projected Net Profit</span>
+                    <span className="text-2xl font-black text-[#244C38]">
                       ₹{sim.monoNet.toLocaleString('en-IN')}
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-gray-300 space-y-1 pt-2 border-t border-white/10">
+                  <div className="text-[11px] text-[#344A3D] space-y-1 pt-2 border-t border-[#D4DFCD]">
                     <div className="flex justify-between">
                       <span>Main Crop Revenue:</span>
                       <strong>₹{sim.monoGross.toLocaleString('en-IN')}</strong>
@@ -649,7 +649,7 @@ export default function IntercropSimulatorPage() {
                 {/* AI Intercrop Outcome */}
                 <div className="bg-emerald-950/60 border border-emerald-400/50 rounded-2xl p-5 space-y-3 shadow-lg">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-emerald-300 uppercase">
+                    <span className="text-xs font-black text-[#244C38] uppercase">
                       AI Intercropping Plan
                     </span>
                     <span className="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[10px] font-bold">
@@ -659,15 +659,15 @@ export default function IntercropSimulatorPage() {
 
                   <div>
                     <span className="text-[10px] text-emerald-200/80 block">Combined Net Profit</span>
-                    <span className="text-2xl font-black text-emerald-300">
+                    <span className="text-2xl font-black text-[#244C38]">
                       ₹{sim.interNet.toLocaleString('en-IN')}
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-gray-200 space-y-1 pt-2 border-t border-emerald-400/20">
+                  <div className="text-[11px] text-[#1A3325] space-y-1 pt-2 border-t border-emerald-400/20">
                     <div className="flex justify-between">
                       <span>Buffered {selectedCropKey} Loss:</span>
-                      <strong className="text-emerald-300">
+                      <strong className="text-[#244C38]">
                         {sim.bufferedMainLossPct}% (vs {sim.rawLossPct}%)
                       </strong>
                     </div>
@@ -675,7 +675,7 @@ export default function IntercropSimulatorPage() {
                       <span>Bonus {activeIntercrop.name.split(' ')[0]} Revenue:</span>
                       <strong>+₹{sim.bonusRevenue.toLocaleString('en-IN')}</strong>
                     </div>
-                    <div className="flex justify-between text-emerald-300">
+                    <div className="flex justify-between text-[#244C38]">
                       <span>Fertilizer / Input Savings:</span>
                       <strong>+₹{sim.fertSavings.toLocaleString('en-IN')}</strong>
                     </div>
@@ -684,17 +684,17 @@ export default function IntercropSimulatorPage() {
               </div>
 
               {/* Visual Profit Comparison Bars */}
-              <div className="bg-black/35 border border-white/10 rounded-2xl p-4 space-y-3">
-                <div className="text-xs font-bold text-white">Net Profit Comparison ({acres} Acres)</div>
+              <div className="bg-[#F3F1E7] border border-[#D4DFCD] rounded-2xl p-4 space-y-3">
+                <div className="text-xs font-bold text-[#244C38]">Net Profit Comparison ({acres} Acres)</div>
                 <div className="space-y-2.5 text-xs">
                   <div>
                     <div className="flex justify-between mb-1">
-                      <span className="text-gray-300">Monocrop Net</span>
-                      <span className="font-mono font-bold text-white">
+                      <span className="text-[#344A3D]">Monocrop Net</span>
+                      <span className="font-mono font-bold text-[#244C38]">
                         ₹{sim.monoNet.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                    <div className="w-full h-3 rounded-full bg-[#E5EDE0]/70 overflow-hidden">
                       <div
                         className="h-full bg-rose-400/80 rounded-full transition-all duration-500"
                         style={{
@@ -706,12 +706,12 @@ export default function IntercropSimulatorPage() {
 
                   <div>
                     <div className="flex justify-between mb-1">
-                      <span className="text-emerald-300 font-bold">AI Intercropping Net</span>
-                      <span className="font-mono font-black text-emerald-300">
+                      <span className="text-[#244C38] font-bold">AI Intercropping Net</span>
+                      <span className="font-mono font-black text-[#244C38]">
                         ₹{sim.interNet.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                    <div className="w-full h-3 rounded-full bg-[#E5EDE0]/70 overflow-hidden">
                       <div
                         className="h-full bg-gradient-to-r from-emerald-500 to-lime-400 rounded-full transition-all duration-500"
                         style={{ width: '100%' }}
@@ -723,9 +723,9 @@ export default function IntercropSimulatorPage() {
 
               {/* AI Agronomic Survival & Spacing Protocol */}
               <div className="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex items-start gap-3 text-xs text-emerald-100">
-                <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-[#397B50] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-white block mb-0.5">
+                  <strong className="text-[#244C38] block mb-0.5">
                     AI Intercropping Execution Guide
                   </strong>
                   <span>

@@ -302,7 +302,7 @@ export default function SprayDecisionPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#04180c] via-[#051d0e] to-[#031008] text-gray-100 pb-20">
+    <div className="min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Toast Confirmation */}
         {justScheduledMsg && (
@@ -319,7 +319,7 @@ export default function SprayDecisionPage() {
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI Spray & Irrigation Timing Copilot</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-[#244C38] tracking-tight">
               Should I Spray or Irrigate Today?
             </h1>
             <p className="text-sm text-emerald-100/80 mt-1 max-w-2xl">
@@ -347,10 +347,10 @@ export default function SprayDecisionPage() {
                 className={`p-3.5 rounded-2xl border text-left transition flex items-center gap-3 cursor-pointer ${
                   isSelected
                     ? 'bg-emerald-900/50 border-emerald-400 shadow-lg ring-1 ring-emerald-400/40'
-                    : 'bg-[#062112]/80 border-emerald-900/60 hover:border-emerald-500/40'
+                    : 'bg-white border-[#D4DFCD] hover:border-[#8EAD83]'
                 }`}
               >
-                <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/10 shrink-0">
+                <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#D4DFCD] shrink-0">
                   <img
                     src={getFieldCropImage(f.currentCrop)}
                     alt={f.currentCrop}
@@ -358,9 +358,9 @@ export default function SprayDecisionPage() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-black text-white truncate">{f.name}</div>
-                  <div className="text-[11px] text-emerald-300 font-semibold truncate">{f.currentCrop}</div>
-                  <div className="text-[10px] text-gray-400 mt-0.5">
+                  <div className="text-xs font-black text-[#244C38] truncate">{f.name}</div>
+                  <div className="text-[11px] text-[#244C38] font-semibold truncate">{f.currentCrop}</div>
+                  <div className="text-[10px] text-[#68766C] mt-0.5">
                     Moisture: <strong className="text-sky-300">{f.soilMoisturePercent}%</strong> • {f.areaAcres} Ac
                   </div>
                 </div>
@@ -372,9 +372,9 @@ export default function SprayDecisionPage() {
         {/* 3. MAIN DECISION GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* LEFT CONTROLS: Action + Weather Telemetry Sliders */}
-          <div className="lg:col-span-5 bg-[#062112]/85 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-6 space-y-5 shadow-2xl">
+          <div className="lg:col-span-5 bg-white border border-[#C6D6BE] rounded-3xl p-6 space-y-5 shadow-2xl">
             <div>
-              <h3 className="text-xs font-black text-emerald-300 uppercase tracking-wider mb-3">
+              <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider mb-3">
                 1. Select Planned Farm Operation
               </h3>
               <div className="grid grid-cols-1 gap-2">
@@ -385,25 +385,25 @@ export default function SprayDecisionPage() {
                     className={`p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${
                       actionType === opt.id
                         ? 'bg-emerald-600/25 border-emerald-400 text-white'
-                        : 'bg-black/30 border-white/10 text-gray-300 hover:bg-white/5'
+                        : 'bg-[#F3F1E7] border-[#D4DFCD] text-[#344A3D] hover:bg-[#F3F1E7]'
                     }`}
                   >
                     <div>
                       <div className="text-xs font-bold">{opt.label}</div>
-                      <div className="text-[10px] text-emerald-300/80">{opt.sub}</div>
+                      <div className="text-[10px] text-[#397B50]">{opt.sub}</div>
                     </div>
-                    {actionType === opt.id && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                    {actionType === opt.id && <CheckCircle2 className="w-4 h-4 text-[#397B50]" />}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-emerald-900/60 space-y-4">
+            <div className="pt-4 border-t border-[#D4DFCD] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                <h3 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
                   2. Local Micro-Climate Conditions
                 </h3>
-                <span className="text-[10px] text-gray-400">Live + Adjustable</span>
+                <span className="text-[10px] text-[#68766C]">Live + Adjustable</span>
               </div>
 
               {/* Rain Probability */}
@@ -412,7 +412,7 @@ export default function SprayDecisionPage() {
                   <span className="flex items-center gap-1.5 text-sky-300 font-bold">
                     <CloudRain className="w-3.5 h-3.5" /> Rain Risk (Next 4h)
                   </span>
-                  <span className="font-mono font-black text-white">{rainProb}%</span>
+                  <span className="font-mono font-black text-[#244C38]">{rainProb}%</span>
                 </div>
                 <input
                   type="range"
@@ -430,7 +430,7 @@ export default function SprayDecisionPage() {
                   <span className="flex items-center gap-1.5 text-teal-300 font-bold">
                     <Wind className="w-3.5 h-3.5" /> Wind Speed
                   </span>
-                  <span className="font-mono font-black text-white">{windSpeed} km/h</span>
+                  <span className="font-mono font-black text-[#244C38]">{windSpeed} km/h</span>
                 </div>
                 <input
                   type="range"
@@ -448,7 +448,7 @@ export default function SprayDecisionPage() {
                   <span className="flex items-center gap-1.5 text-amber-300 font-bold">
                     <Thermometer className="w-3.5 h-3.5" /> Air Temperature
                   </span>
-                  <span className="font-mono font-black text-white">{temperature}°C</span>
+                  <span className="font-mono font-black text-[#244C38]">{temperature}°C</span>
                 </div>
                 <input
                   type="range"
@@ -463,10 +463,10 @@ export default function SprayDecisionPage() {
               {/* Humidity */}
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="flex items-center gap-1.5 text-emerald-300 font-bold">
+                  <span className="flex items-center gap-1.5 text-[#244C38] font-bold">
                     <Droplets className="w-3.5 h-3.5" /> Relative Humidity
                   </span>
-                  <span className="font-mono font-black text-white">{humidity}%</span>
+                  <span className="font-mono font-black text-[#244C38]">{humidity}%</span>
                 </div>
                 <input
                   type="range"
@@ -521,19 +521,19 @@ export default function SprayDecisionPage() {
                   </div>
                 </div>
 
-                <div className="px-3.5 py-1.5 rounded-full bg-black/40 border border-white/15 text-xs font-mono font-bold text-white self-start sm:self-auto">
+                <div className="px-3.5 py-1.5 rounded-full bg-[#F3F1E7] border border-[#D4DFCD] text-xs font-mono font-bold text-white self-start sm:self-auto">
                   {decision.confidence}% Confidence
                 </div>
               </div>
 
               {/* WHEN TO SPRAY / IRRIGATE BOX */}
-              <div className="bg-black/40 border border-white/15 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-[#F3F1E7] border border-[#D4DFCD] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#244C38] flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" /> Recommended Optimal Window
                   </span>
                   <div className="text-lg font-black text-white">{decision.recommendedWindow}</div>
-                  <p className="text-xs text-gray-300">{decision.benefitsText}</p>
+                  <p className="text-xs text-[#344A3D]">{decision.benefitsText}</p>
                 </div>
 
                 <button
@@ -547,12 +547,12 @@ export default function SprayDecisionPage() {
 
               {/* WHY NOT NOW (Blocking Reasons) */}
               {decision.reasonsNotNow.length > 0 && (
-                <div className="bg-black/35 border border-white/10 rounded-2xl p-4 space-y-2">
+                <div className="bg-[#F3F1E7] border border-[#D4DFCD] rounded-2xl p-4 space-y-2">
                   <h4 className="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" />
                     <span>Why Not Now? (AI Weather & Soil Diagnostics)</span>
                   </h4>
-                  <ul className="space-y-1.5 text-xs text-gray-200">
+                  <ul className="space-y-1.5 text-xs text-[#1A3325]">
                     {decision.reasonsNotNow.map((reason, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="text-rose-400 font-bold">•</span>
@@ -563,21 +563,21 @@ export default function SprayDecisionPage() {
                 </div>
               )}
 
-              <div className="flex items-center gap-2 text-xs text-emerald-300 font-bold">
+              <div className="flex items-center gap-2 text-xs text-[#244C38] font-bold">
                 <ShieldCheck className="w-4 h-4" />
                 <span>{decision.savedText}</span>
               </div>
             </div>
 
             {/* 24-HOUR HOURLY SPRAY TIMING STRIP */}
-            <div className="bg-[#062112]/85 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-5 space-y-4">
+            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-white flex items-center gap-2">
+                <h3 className="text-sm font-black text-[#244C38] flex items-center gap-2">
                   <Sun className="w-4 h-4 text-amber-400" />
                   <span>24-Hour Spray & Irrigation Windows</span>
                 </h3>
                 <div className="flex items-center gap-3 text-[10px] font-bold">
-                  <span className="flex items-center gap-1 text-emerald-400">
+                  <span className="flex items-center gap-1 text-[#397B50]">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" /> Optimal
                   </span>
                   <span className="flex items-center gap-1 text-amber-400">
@@ -595,14 +595,14 @@ export default function SprayDecisionPage() {
                     key={slot.time}
                     className={`p-3 rounded-2xl border text-center space-y-1.5 ${
                       slot.status === 'optimal'
-                        ? 'bg-emerald-500/15 border-emerald-400/40'
+                        ? 'bg-emerald-500/15 border-[#8EAD83]'
                         : slot.status === 'caution'
                         ? 'bg-amber-500/10 border-amber-400/30'
                         : 'bg-rose-500/10 border-rose-400/30'
                     }`}
                   >
-                    <div className="text-[11px] font-black text-white">{slot.time}</div>
-                    <div className="text-[10px] text-gray-300">
+                    <div className="text-[11px] font-black text-[#244C38]">{slot.time}</div>
+                    <div className="text-[10px] text-[#344A3D]">
                       {slot.temp}°C • {slot.windKmh} km/h
                     </div>
                     <div className="text-[10px] text-sky-300 font-semibold">
@@ -625,13 +625,13 @@ export default function SprayDecisionPage() {
             </div>
 
             {/* ACTIVE SPRAY & IRRIGATION REMINDERS LOG */}
-            <div className="bg-[#062112]/85 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-5 space-y-3">
+            <div className="bg-white border border-[#C6D6BE] rounded-3xl p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-white flex items-center gap-2">
-                  <BellRing className="w-4 h-4 text-emerald-400" />
+                <h3 className="text-sm font-black text-[#244C38] flex items-center gap-2">
+                  <BellRing className="w-4 h-4 text-[#397B50]" />
                   <span>Scheduled Spray & Irrigation Reminders ({sprayReminders.length})</span>
                 </h3>
-                <span className="text-[10px] text-emerald-300 font-mono">
+                <span className="text-[10px] text-[#244C38] font-mono">
                   Synced with Top Notification Bell
                 </span>
               </div>
@@ -640,13 +640,13 @@ export default function SprayDecisionPage() {
                 {sprayReminders.map((rem) => (
                   <div
                     key={rem.id}
-                    className="p-3 rounded-2xl bg-black/35 border border-emerald-900/60 flex items-center justify-between gap-3 text-xs"
+                    className="p-3 rounded-2xl bg-[#F3F1E7] border border-[#D4DFCD] flex items-center justify-between gap-3 text-xs"
                   >
                     <div>
-                      <div className="font-bold text-white">{rem.title}</div>
-                      <div className="text-[11px] text-gray-300 mt-0.5">{rem.message}</div>
+                      <div className="font-bold text-[#244C38]">{rem.title}</div>
+                      <div className="text-[11px] text-[#344A3D] mt-0.5">{rem.message}</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold shrink-0">
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-[#244C38] font-mono text-[10px] font-bold shrink-0">
                       {rem.date}
                     </span>
                   </div>
