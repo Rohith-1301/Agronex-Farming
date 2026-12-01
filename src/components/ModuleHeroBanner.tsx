@@ -30,8 +30,8 @@ export default function ModuleHeroBanner({
         className={`absolute inset-0 w-full h-full object-cover ${imagePositionClass}`}
       />
 
-      {/* Smooth Left-to-Right Warm Ivory Readability Fade (keeps farmer, turban & drone vivid) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF7] via-[#F3F1E7]/85 sm:via-[#F3F1E7]/55 to-transparent" />
+      {/* Tight Left-Edge Warm Ivory Readability Fade (keeps right & center photo crystal clear) */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFBF7]/95 via-[#F3F1E7]/70 sm:via-[#F3F1E7]/22 to-transparent" />
 
       {/* Content Overlay */}
       <div className="relative z-10 w-full p-6 sm:p-8 lg:p-9 max-w-3xl space-y-3">

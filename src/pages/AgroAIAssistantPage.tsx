@@ -212,6 +212,7 @@ Thank you for your question. Based on your active farm profile in **${profile.di
         description="Your Smart Farming Guide — Voice & Text Advisory tailored to your farm plots, weather, and TNAU/ICAR datasets."
         imageUrl="/tractor-field-real.jpg"
         imageAlt="Agricultural tractor in green field"
+        imagePositionClass="object-[68%_center]"
       >
         <div className="inline-flex flex-wrap items-center gap-1.5 bg-white/90 backdrop-blur-sm border border-[#C6D6BE] p-1.5 rounded-2xl">
           {[
