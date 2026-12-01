@@ -238,10 +238,14 @@ Thank you for your question. Based on your active farm profile in **${profile.di
         </div>
       </ModuleHeroBanner>
 
-      {/* 2. Mascot Greeting Card matching Reference Screen 3 */}
-      <div className="bg-white/90 backdrop-blur-md border border-[#D4DFCD] rounded-3xl p-6 shadow-xl flex flex-col sm:flex-row items-center gap-6">
-        <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-[#C6D6BE] flex items-center justify-center text-4xl shadow-inner shrink-0">
-          🤖🌾
+      {/* 2. Mascot Greeting Card */}
+      <div className="bg-white/95 backdrop-blur-md border border-[#D4DFCD] rounded-3xl p-6 shadow-card flex flex-col sm:flex-row items-center gap-6">
+        <div className="w-24 h-24 rounded-2xl overflow-hidden border border-[#C6D6BE] bg-[#E5EDE0]/40 shadow-sm shrink-0">
+          <img
+            src="/agri-ai-agent.png"
+            alt="AGRI AI Assistant Agent"
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="space-y-3 flex-1 text-center sm:text-left">
           <div className="bg-[#F3F1E7] border border-[#C6D6BE]/80 rounded-2xl p-4 text-xs sm:text-sm text-[#1A3325] relative inline-block shadow-md">
@@ -306,8 +310,12 @@ Thank you for your question. Based on your active farm profile in **${profile.di
               }`}
             >
               {msg.sender === 'assistant' && (
-                <div className="w-9 h-9 rounded-2xl bg-[#244C38] flex items-center justify-center text-white shadow-sm shrink-0">
-                  <Bot className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-2xl overflow-hidden border border-[#C6D6BE] bg-[#E5EDE0]/50 shadow-sm shrink-0">
+                  <img
+                    src="/agri-ai-agent.png"
+                    alt="AGRI AI"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               )}
 
@@ -352,8 +360,12 @@ Thank you for your question. Based on your active farm profile in **${profile.di
 
           {isTyping && (
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-2xl bg-emerald-500/20 text-[#397B50] flex items-center justify-center">
-                <Bot className="w-5 h-5 animate-spin" />
+              <div className="w-10 h-10 rounded-2xl overflow-hidden border border-[#C6D6BE] bg-[#E5EDE0]/50 shadow-sm shrink-0 animate-pulse">
+                <img
+                  src="/agri-ai-agent.png"
+                  alt="AGRI AI"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="bg-[#F3F1E7] border border-[#D4DFCD] rounded-2xl p-4 text-xs text-[#244C38] flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#397B50] animate-pulse" />
