@@ -203,28 +203,17 @@ Thank you for your question. Based on your active farm profile in **${profile.di
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F3F1E7] text-[#1A3325] pb-16 overflow-hidden">
-      {/* Clear HD Sunlit Agricultural Background */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <img
-          src="/farmer-dashboard-bg.jpg"
-          alt="Sunlit Indian agricultural fields"
-          className="w-full h-full object-cover object-center opacity-100"
-        />
-        <div className="absolute inset-0 bg-[#F3F1E7]/45" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* 1. Header Banner */}
-        <ModuleHeroBanner
-          moduleNumber={4}
-          moduleLabel="Module 4 • Multilingual Farm Copilot"
-          title="AGRI AI Assistant"
-          description="Your Smart Farming Guide — Voice & Text Advisory tailored to your farm plots, weather, and TNAU/ICAR datasets."
-          imageUrl="/tractor-field-real.jpg"
-          imageAlt="Agricultural tractor and driver in sunlit green field"
-          imagePositionClass="object-[55%_25%]"
-        >
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      {/* 1. Header Banner */}
+      <ModuleHeroBanner
+        moduleNumber={4}
+        moduleLabel="Module 4 • Multilingual Farm Copilot"
+        title="AGRI AI Assistant"
+        description="Your Smart Farming Guide — Voice & Text Advisory tailored to your farm plots, weather, and TNAU/ICAR datasets."
+        imageUrl="/tractor-field-real.jpg"
+        imageAlt="Agricultural tractor and driver in sunlit green field"
+        imagePositionClass="object-[75%_25%]"
+      >
           <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F3F1E7] border border-[#C6D6BE] p-1.5 rounded-2xl">
             {[
               { code: 'en' as Language, label: 'English' },
@@ -432,7 +421,6 @@ Thank you for your question. Based on your active farm profile in **${profile.di
             </button>
           </form>
         </div>
-      </div>
       </div>
     </div>
   );

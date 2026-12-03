@@ -112,7 +112,7 @@ export default function AppSidebarLayout({
          ========================================================================= */}
       <aside
         className={`hidden lg:flex flex-col justify-between sticky top-0 h-screen bg-[#FFFFFF] border-r border-[#D4DFCD] shadow-sm transition-all duration-300 shrink-0 z-40 ${
-          collapsed ? 'w-20' : 'w-64'
+          collapsed ? 'w-20' : 'w-[272px]'
         }`}
       >
         {/* Top Brand + Collapse Toggle */}
@@ -150,33 +150,59 @@ export default function AppSidebarLayout({
         </div>
 
         {/* Vertical Module Links */}
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+        <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1.5">
           {!collapsed && (
-            <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#59665D]">
-              Farm Modules
+            <div className="px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#68766C] flex items-center justify-between">
+              <span>Farm Modules</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-[#E5EDE0] text-[#244C38] text-[9px] font-black">8</span>
             </div>
           )}
 
           {modules.map((mod) => {
             const Icon = mod.icon;
             const isActive = currentTab === mod.id;
+            const isAI = ['crop-doctor', 'agro-ai', 'spray-advisor', 'intercrop-sim'].includes(mod.id);
             return (
               <button
                 key={mod.id}
                 onClick={() => onSelectTab(mod.id)}
                 title={mod.label}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`group relative w-full flex items-center gap-3 px-2.5 py-2 rounded-2xl text-xs font-bold transition-all duration-200 cursor-pointer border ${
                   isActive
-                    ? 'bg-[#244C38] text-white shadow-sm'
-                    : 'text-[#344A3D] hover:bg-[#E5EDE0]/80 hover:text-[#244C38]'
-                } ${collapsed ? 'justify-center' : ''}`}
+                    ? 'bg-gradient-to-r from-[#244C38] to-[#2F6348] text-white border-[#244C38] shadow-md shadow-[#244C38]/15'
+                    : 'bg-transparent text-[#344A3D] border-transparent hover:bg-[#F3F1E7] hover:border-[#D4DFCD] hover:text-[#1A3325] hover:translate-x-0.5'
+                } ${collapsed ? 'justify-center px-2' : ''}`}
               >
-                <Icon
-                  className={`w-4 h-4 shrink-0 ${
-                    isActive ? 'text-[#D5A64A]' : 'text-[#397B50]'
+                {isActive && !collapsed && (
+                  <span className="absolute left-0 top-2.5 bottom-2.5 w-1 rounded-r-full bg-[#D5A64A]" />
+                )}
+
+                <span
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all ${
+                    isActive
+                      ? 'bg-white/15 text-[#D5A64A] ring-1 ring-white/25'
+                      : 'bg-[#F3F1E7] text-[#397B50] group-hover:bg-[#E5EDE0] group-hover:text-[#244C38]'
                   }`}
-                />
-                {!collapsed && <span className="truncate text-left">{mod.label}</span>}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+
+                {!collapsed && (
+                  <div className="flex-1 min-w-0 flex items-center justify-between gap-1.5">
+                    <span className="truncate text-left">{mod.label}</span>
+                    {isAI && (
+                      <span
+                        className={`text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider shrink-0 ${
+                          isActive
+                            ? 'bg-[#D5A64A] text-[#1A3325]'
+                            : 'bg-[#E5EDE0] text-[#244C38] group-hover:bg-[#d7e5cf]'
+                        }`}
+                      >
+                        AI
+                      </span>
+                    )}
+                  </div>
+                )}
               </button>
             );
           })}
@@ -253,10 +279,11 @@ export default function AppSidebarLayout({
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+            <nav className="flex-1 overflow-y-auto p-3 space-y-1.5">
               {modules.map((mod) => {
                 const Icon = mod.icon;
                 const isActive = currentTab === mod.id;
+                const isAI = ['crop-doctor', 'agro-ai', 'spray-advisor', 'intercrop-sim'].includes(mod.id);
                 return (
                   <button
                     key={mod.id}
@@ -264,14 +291,29 @@ export default function AppSidebarLayout({
                       onSelectTab(mod.id);
                       setMobileDrawerOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold transition ${
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs font-bold transition border ${
                       isActive
-                        ? 'bg-[#244C38] text-white'
-                        : 'text-[#344A3D] hover:bg-[#E5EDE0]'
+                        ? 'bg-gradient-to-r from-[#244C38] to-[#2F6348] text-white border-[#244C38] shadow-sm'
+                        : 'bg-transparent text-[#344A3D] border-transparent hover:bg-[#F3F1E7] hover:border-[#D4DFCD]'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#D5A64A]' : 'text-[#397B50]'}`} />
-                    <span>{mod.label}</span>
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                        isActive ? 'bg-white/15 text-[#D5A64A]' : 'bg-[#F3F1E7] text-[#397B50]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="flex-1 text-left truncate">{mod.label}</span>
+                    {isAI && (
+                      <span
+                        className={`text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase ${
+                          isActive ? 'bg-[#D5A64A] text-[#1A3325]' : 'bg-[#E5EDE0] text-[#244C38]'
+                        }`}
+                      >
+                        AI
+                      </span>
+                    )}
                   </button>
                 );
               })}
