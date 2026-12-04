@@ -65,7 +65,8 @@ export default function Navbar({
     { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
     { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
     { code: 'te', label: 'Telugu', native: 'తెలుగు' },
-    { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' }
+    { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
+    { code: 'ml', label: 'Malayalam', native: 'മലയാളം' }
   ];
 
   const activeLangObj = languages.find((l) => l.code === currentLang) || languages[0];
@@ -128,7 +129,7 @@ export default function Navbar({
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
 
             {/* Language Selector */}
-            <div className="relative">
+            <div className="relative" data-no-translate="true">
               <button
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-xs font-bold text-[#244C38] transition cursor-pointer"

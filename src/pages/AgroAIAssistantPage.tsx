@@ -29,12 +29,24 @@ interface ChatMessage {
   fieldReferenced?: string;
 }
 
-export default function AgroAIAssistantPage() {
+interface AgroAIAssistantPageProps {
+  currentLang?: Language;
+  onSelectLang?: (lang: Language) => void;
+}
+
+export default function AgroAIAssistantPage({
+  currentLang = 'ta',
+  onSelectLang
+}: AgroAIAssistantPageProps) {
   const { profile, fields, selectedField, recentDiagnosis, fieldProfits } = useFarmer();
-  const [activeLang, setActiveLang] = useState<Language>('ta');
+  const [activeLang, setActiveLang] = useState<Language>(currentLang);
   const [inputQuery, setInputQuery] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setActiveLang(currentLang);
+  }, [currentLang]);
 
   // Initial Trilingual Welcome & Contextual Awareness
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -225,7 +237,10 @@ Thank you for your question. Based on your active farm profile in **${profile.di
             ].map((l) => (
               <button
                 key={l.code}
-                onClick={() => setActiveLang(l.code)}
+                onClick={() => {
+                  setActiveLang(l.code);
+                  onSelectLang?.(l.code);
+                }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   activeLang === l.code
                     ? 'bg-[#244C38] text-white shadow-sm'

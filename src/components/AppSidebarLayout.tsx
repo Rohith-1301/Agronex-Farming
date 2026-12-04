@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Language } from '../types';
 import { useFarmer } from '../context/FarmerContext';
+import { useMarketplace } from '../context/MarketplaceContext';
+import { getUILabels } from '../data/uiTranslations';
 import {
   LayoutDashboard,
   Sprout,
@@ -10,6 +12,10 @@ import {
   TrendingUp,
   CloudRain,
   Layers,
+  Store,
+  Users,
+  Calendar,
+  MessageSquare,
   Home,
   Bell,
   Globe,
@@ -44,62 +50,57 @@ export default function AppSidebarLayout({
   children
 }: AppSidebarLayoutProps) {
   const { profile, notifications, completeNotification, snoozeNotification } = useFarmer();
+  const {
+    currentUser,
+    marketplaceNotifications,
+    markNotificationRead,
+    conversations,
+    setIsChatOpen
+  } = useMarketplace();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
 
-  const activeNotifs = notifications.filter((n) => n.status === 'active');
+  const activeNotifs = currentUser.role === 'farmer' ? notifications.filter((n) => n.status === 'active') : [];
+  const unreadMktNotifs = marketplaceNotifications.filter(
+    (n) => n.recipientRole === currentUser.role && !n.read
+  );
+  const totalBadgeCount = activeNotifs.length + unreadMktNotifs.length;
+  const unreadChats = conversations.reduce(
+    (s, c) => s + (currentUser.role === 'farmer' ? c.unreadForFarmer : c.unreadForBuyer),
+    0
+  );
 
-  const modules = [
-    {
-      id: 'dashboard',
-      label: currentLang === 'ta' ? 'பண்ணை டாஷ்போர்டு' : currentLang === 'hi' ? 'फार्म डैशबोर्ड' : 'Farm Dashboard',
-      icon: LayoutDashboard
-    },
-    {
-      id: 'crop-selection',
-      label: currentLang === 'ta' ? 'பயிர் தேர்வு & வளர்ச்சி' : currentLang === 'hi' ? 'फसल चयन व विकास' : 'Crop Selection & Growth',
-      icon: Sprout
-    },
-    {
-      id: 'crop-doctor',
-      label: currentLang === 'ta' ? 'AI பயிர் மருத்துவர்' : currentLang === 'hi' ? 'AI फसल डॉक्टर' : 'AI Crop Doctor',
-      icon: Stethoscope
-    },
-    {
-      id: 'agro-ai',
-      label: currentLang === 'ta' ? 'AGRI AI உதவியாளர்' : currentLang === 'hi' ? 'AGRI AI सहायक' : 'AGRI AI Assistant',
-      icon: Bot
-    },
-    {
-      id: 'schemes',
-      label: currentLang === 'ta' ? 'அரசு திட்டங்கள்' : currentLang === 'hi' ? 'सरकारी योजनाएं' : 'Government Schemes',
-      icon: Landmark
-    },
-    {
-      id: 'profit-calc',
-      label: currentLang === 'ta' ? 'லாபம் & நஷ்டம்' : currentLang === 'hi' ? 'लाभ और हानि' : 'Profit & Loss',
-      icon: TrendingUp
-    },
-    {
-      id: 'spray-advisor',
-      label: currentLang === 'ta' ? 'தெளிப்பு & நீர்ப்பாசனம்' : currentLang === 'hi' ? 'स्प्रे और सिंचाई' : 'Spray & Irrigation',
-      icon: CloudRain
-    },
-    {
-      id: 'intercrop-sim',
-      label: currentLang === 'ta' ? 'ஊடுபயிர் & ஆபத்து' : currentLang === 'hi' ? 'अंतरफसल व जोखिम' : 'Intercrop & Risk Management',
-      icon: Layers
-    }
+  const ui = getUILabels(currentLang);
+
+  const farmerModules = [
+    { id: 'dashboard', label: ui.modules.dashboard, icon: LayoutDashboard },
+    { id: 'crop-selection', label: ui.modules.cropSelection, icon: Sprout },
+    { id: 'crop-doctor', label: ui.modules.cropDoctor, icon: Stethoscope },
+    { id: 'agro-ai', label: ui.modules.agroAi, icon: Bot },
+    { id: 'schemes', label: ui.modules.schemes, icon: Landmark },
+    { id: 'profit-calc', label: ui.modules.profitCalc, icon: TrendingUp },
+    { id: 'spray-advisor', label: ui.modules.sprayAdvisor, icon: CloudRain },
+    { id: 'intercrop-sim', label: ui.modules.intercropSim, icon: Layers },
+    { id: 'farmer-marketplace', label: ui.modules.farmerMarketplace, icon: Store }
   ];
+
+  const buyerModules = [
+    { id: 'buyer-dashboard', label: ui.modules.buyerDashboard, icon: LayoutDashboard },
+    { id: 'buyer-farmers', label: ui.modules.buyerFarmers, icon: Users },
+    { id: 'buyer-bookings', label: ui.modules.buyerBookings, icon: Calendar }
+  ];
+
+  const modules = currentUser.role === 'buyer' ? buyerModules : farmerModules;
 
   const languages: { code: Language; label: string; native: string }[] = [
     { code: 'en', label: 'English', native: 'English' },
     { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
     { code: 'hi', label: 'Hindi', native: 'हिन्दी' },
     { code: 'te', label: 'Telugu', native: 'తెలుగు' },
-    { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' }
+    { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
+    { code: 'ml', label: 'Malayalam', native: 'മലയാളം' }
   ];
 
   const activeLangObj = languages.find((l) => l.code === currentLang) || languages[0];
@@ -153,8 +154,8 @@ export default function AppSidebarLayout({
         <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1.5">
           {!collapsed && (
             <div className="px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#68766C] flex items-center justify-between">
-              <span>Farm Modules</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-[#E5EDE0] text-[#244C38] text-[9px] font-black">8</span>
+              <span>{currentUser.role === 'buyer' ? ui.buyerModules : ui.farmModules}</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-[#E5EDE0] text-[#244C38] text-[9px] font-black">{modules.length}</span>
             </div>
           )}
 
@@ -228,7 +229,7 @@ export default function AppSidebarLayout({
             }`}
           >
             <Home className="w-4 h-4 text-[#397B50] shrink-0" />
-            {!collapsed && <span>Homepage</span>}
+            {!collapsed && <span>{ui.homepage}</span>}
           </button>
 
           <button
@@ -352,17 +353,17 @@ export default function AppSidebarLayout({
 
             <div className="min-w-0">
               <div className="text-[10px] font-bold uppercase tracking-wider text-[#59665D]">
-                AGRONEX Workspace
+                {ui.workspace}
               </div>
               <div className="text-sm sm:text-base font-black text-[#244C38] truncate">
-                {activeModuleObj?.label || 'Farm Dashboard'}
+                {activeModuleObj?.label || ui.modules.dashboard}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Language Selector */}
-            <div className="relative">
+            <div className="relative" data-no-translate="true">
               <button
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-xs font-bold text-[#244C38] transition cursor-pointer"
@@ -395,17 +396,32 @@ export default function AppSidebarLayout({
               )}
             </div>
 
+            {/* Quick Chat Button */}
+            <button
+              onClick={() => setIsChatOpen(true)}
+              className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-xs font-bold text-[#244C38] transition cursor-pointer"
+              title="Open Farmer–Buyer Direct Chat"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-[#397B50]" />
+              <span className="hidden md:inline">{ui.chat}</span>
+              {unreadChats > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#244C38] text-white text-[9px] font-black">
+                  {unreadChats}
+                </span>
+              )}
+            </button>
+
             {/* Notification Bell */}
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
                 className="relative p-2 rounded-xl bg-[#F3F1E7] hover:bg-[#E5EDE0] border border-[#D4DFCD] text-[#244C38] transition cursor-pointer"
-                title="Farm Reminders"
+                title="Notifications & Reminders"
               >
                 <Bell className="w-4 h-4 text-[#397B50]" />
-                {activeNotifs.length > 0 && (
+                {totalBadgeCount > 0 && (
                   <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D5A64A] text-[#1A3325] text-[9px] font-black flex items-center justify-center">
-                    {activeNotifs.length}
+                    {totalBadgeCount}
                   </span>
                 )}
               </button>
@@ -416,7 +432,7 @@ export default function AppSidebarLayout({
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#397B50]" />
                       <h4 className="text-xs font-black text-[#244C38] uppercase tracking-wider">
-                        Farm Reminders ({activeNotifs.length})
+                        {ui.notifications} ({totalBadgeCount})
                       </h4>
                     </div>
                     <button
@@ -428,10 +444,28 @@ export default function AppSidebarLayout({
                   </div>
 
                   <div className="max-h-80 overflow-y-auto space-y-2 pr-1">
-                    {activeNotifs.length === 0 ? (
+                    {unreadMktNotifs.map((mn) => (
+                      <div
+                        key={mn.id}
+                        onClick={() => {
+                          markNotificationRead(mn.id);
+                          onSelectTab(mn.targetTab);
+                          setNotificationsOpen(false);
+                        }}
+                        className="p-3 rounded-2xl bg-[#E5EDE0]/75 border border-[#8EAD83] space-y-1 text-xs cursor-pointer"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-black text-[#244C38]">{mn.title}</span>
+                          <span className="text-[10px] text-[#59665D]">{mn.createdAt}</span>
+                        </div>
+                        <p className="text-[#344A3D] text-[11px]">{mn.message}</p>
+                      </div>
+                    ))}
+
+                    {activeNotifs.length === 0 && unreadMktNotifs.length === 0 ? (
                       <div className="text-center py-6 text-xs text-[#59665D] space-y-1">
                         <CheckCircle2 className="w-8 h-8 text-[#8EAD83] mx-auto" />
-                        <p>All field reminders completed!</p>
+                        <p>All notifications and reminders completed!</p>
                       </div>
                     ) : (
                       activeNotifs.map((notif) => (
@@ -480,13 +514,16 @@ export default function AppSidebarLayout({
               )}
             </div>
 
-            {/* Farmer Profile Action */}
+            {/* Account Switch / Profile Action */}
             <button
               onClick={onOpenLoginModal}
               className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#E5EDE0] hover:bg-[#d7e5cf] border border-[#C6D6BE] text-xs font-bold text-[#244C38] transition cursor-pointer"
+              title="Switch Farmer / Buyer Account"
             >
               <User className="w-3.5 h-3.5 text-[#397B50]" />
-              <span>{isLoggedIn ? profile.name.split(' ')[0] : 'Login'}</span>
+              <span>
+                {currentUser.name.split(' ')[0]} ({currentUser.role === 'buyer' ? 'Buyer' : 'Farmer'})
+              </span>
             </button>
           </div>
         </header>
